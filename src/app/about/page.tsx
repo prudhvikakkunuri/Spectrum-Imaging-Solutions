@@ -80,6 +80,7 @@ export default function AboutPage() {
                   alt="Multi-unit commercial offset printing presses with CMYK ink rollers"
                   width={1200}
                   height={900}
+                  loading="eager"
                   sizes="(min-width: 1024px) 22vw, 100vw"
                   className="h-full w-full object-cover"
                 />
@@ -96,6 +97,7 @@ export default function AboutPage() {
                   alt="Print finishing and bookbinding workshop with presses and paper stock drawers"
                   width={1200}
                   height={900}
+                  loading="eager"
                   sizes="(min-width: 1024px) 22vw, 100vw"
                   className="h-full w-full object-cover"
                 />

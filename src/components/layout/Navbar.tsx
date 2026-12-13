@@ -27,7 +27,7 @@ export function Navbar() {
       className={cn(
         "sticky top-0 z-40 w-full transition-all duration-300",
         scrolled
-          ? "bg-paper/90 backdrop-blur-md border-b border-border/80"
+          ? "bg-paper/95 backdrop-blur-md border-b border-border/80"
           : "bg-pure/80 backdrop-blur-xs border-b border-transparent"
       )}
     >
