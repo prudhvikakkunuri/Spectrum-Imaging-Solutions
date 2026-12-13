@@ -23,6 +23,8 @@ export interface PortfolioItem {
   printSpecs: string[];
   image: string;
   imageAlt: string;
+  width: number;
+  height: number;
   aspectClass: string;
   featuredOnHome?: boolean;
 }
@@ -52,9 +54,11 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "Stock: Matte & silk coated commercial paper stocks",
       "Process: 4-colour CMYK offset or short-run digital",
     ],
-    image: "/assets/portfolio/portfolio-brochures-v3.webp",
+    image: "/assets/portfolio/portfolio-brochures-v4.webp",
     imageAlt:
-      "Spectrum editorial brochure spread, folded menu leaflet, corporate stationery, open catalogue, and coordinated packaging pieces",
+      "Overhead flat-lay of CMYK corporate infographic brochures, open saddle-stitched booklet, and tri-fold leaflets on warm paper surface",
+    width: 1200,
+    height: 900,
     aspectClass: "aspect-[4/3]",
     featuredOnHome: true,
   },
@@ -72,9 +76,11 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "Binding: Perfect bound, thread-sewn, or wire-o",
       "Finish: Matte, gloss, or soft-touch cover lamination",
     ],
-    image: "/assets/portfolio/portfolio-books-v2.webp",
+    image: "/assets/portfolio/portfolio-books-v3.webp",
     imageAlt:
-      "Hands flipping through full-bleed photography spreads inside a printed magazine",
+      "Stacked linen and exposed-spine thread-sewn art books alongside an open full-bleed architectural photography spread on warm studio backdrop",
+    width: 900,
+    height: 1200,
     aspectClass: "aspect-[3/4]",
   },
   {
@@ -91,9 +97,11 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "Options: Custom outer/inner print & protective lamination",
       "Application: Retail, gifting & product launches",
     ],
-    image: "/assets/portfolio/portfolio-packaging-v2.webp",
+    image: "/assets/portfolio/portfolio-packaging-v3.webp",
     imageAlt:
-      "Open matte-white corrugated packaging box with natural kraft interior flaps",
+      "Custom matte-white and natural kraft corrugated mailer boxes and folding cartons printed with CMYK colour bars and registration marks",
+    width: 1200,
+    height: 1200,
     aspectClass: "aspect-square",
   },
   {
@@ -110,9 +118,11 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "Detailing: Blind embossing, scoring & metallic foil finishes",
       "Stock: Heavyweight matte, art card & textured cotton stocks",
     ],
-    image: "/assets/portfolio/portfolio-business-v4.webp",
+    image: "/assets/portfolio/portfolio-business-v5.webp",
     imageAlt:
-      "Spectrum full-colour CMYK geometric visiting cards alongside debossed cotton letterhead, envelopes, stitched notebook, and metallic foil swatch fan",
+      "CMYK geometric visiting cards alongside blind-embossed cotton letterheads, matching envelopes, stitched black notebook, and metallic foil swatch fan",
+    width: 1200,
+    height: 960,
     aspectClass: "aspect-[5/4]",
     featuredOnHome: true,
   },
@@ -130,9 +140,11 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "Media: Star flex, vinyl, backlit film & poster stock",
       "Application: Exhibitions, events & retail campaigns",
     ],
-    image: "/assets/portfolio/portfolio-large-format-v3.webp",
+    image: "/assets/portfolio/portfolio-large-format-v4.webp",
     imageAlt:
-      "Wide-format roll-to-roll commercial printer producing full-colour vinyl banners and flex graphics in the print workshop",
+      "Wide-format roll-to-roll commercial printer outputting a vibrant CMYK geometric exhibition banner in a daylight print workshop",
+    width: 1600,
+    height: 900,
     aspectClass: "aspect-[16/9]",
     featuredOnHome: true,
   },
@@ -150,9 +162,11 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "Substrates: Vinyl-mounted board, acrylic & weatherproof flex",
       "Scope: Commercial storefronts, receptions & wayfinding",
     ],
-    image: "/assets/portfolio/portfolio-signage-v2.webp",
+    image: "/assets/portfolio/portfolio-signage-v3.webp",
     imageAlt:
-      "Double-sided rectangular outdoor commercial billboard display mounted on a steel pylon",
+      "Commercial architectural studio entrance fascia sign and frosted acrylic reception directional plaque with CMYK stripe accent",
+    width: 1200,
+    height: 900,
     aspectClass: "aspect-[4/3]",
   },
 ];
