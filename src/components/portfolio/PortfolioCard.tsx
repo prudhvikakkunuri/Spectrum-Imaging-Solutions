@@ -1,67 +1,123 @@
 "use client";
 
-import React from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Eye } from "lucide-react";
 import type { PortfolioItem } from "@/data/portfolio";
-import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
+
+const MASONRY_ROW_UNIT_PX = 8;
+const MASONRY_ROW_GAP_PX = 24;
 
 interface PortfolioCardProps {
   item: PortfolioItem;
   onSelect: (item: PortfolioItem) => void;
+  isTeaser?: boolean;
+  enableMasonry?: boolean;
+  className?: string;
 }
 
-export function PortfolioCard({ item, onSelect }: PortfolioCardProps) {
+export function PortfolioCard({
+  item,
+  onSelect,
+  isTeaser = false,
+  enableMasonry = false,
+  className,
+}: PortfolioCardProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [rowSpan, setRowSpan] = useState<number | undefined>(undefined);
+  const isLargeFormat = item.category === "large-format";
+
+  useLayoutEffect(() => {
+    if (!enableMasonry) return;
+    const el = cardRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+
+    const observer = new ResizeObserver(() => {
+      const height = el.offsetHeight;
+      if (height <= 0) return;
+      const nextSpan = Math.ceil((height + MASONRY_ROW_GAP_PX) / MASONRY_ROW_UNIT_PX);
+      setRowSpan((prev) => (prev === nextSpan ? prev : nextSpan));
+    });
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [enableMasonry, item.aspectClass]);
+
+  const sizes =
+    !isTeaser && isLargeFormat
+      ? "(min-width: 1024px) 62vw, (min-width: 768px) 92vw, 100vw"
+      : isTeaser && isLargeFormat
+        ? "(min-width: 1024px) 30vw, (min-width: 768px) 92vw, 100vw"
+        : "(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw";
+
   return (
     <motion.article
-      layout
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.28, ease: "easeOut" }}
-      className="group relative flex flex-col overflow-hidden rounded-xs border border-border bg-pure card-shadow transition-shadow hover:shadow-xl"
+      transition={{ duration: 0.26, ease: "easeOut" }}
+      style={enableMasonry && rowSpan ? { gridRowEnd: `span ${rowSpan}` } : undefined}
+      className={cn(
+        enableMasonry ? "md:pb-6" : isTeaser ? "h-full" : "",
+        className
+      )}
     >
-      <button
-        type="button"
-        onClick={() => onSelect(item)}
-        className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-print-cyan cursor-pointer flex-1 flex flex-col"
+      <div
+        ref={cardRef}
+        className={cn(
+          "group relative flex flex-col overflow-hidden rounded-xs border border-border bg-pure card-shadow transition-shadow hover:shadow-xl focus-within:shadow-xl",
+          isTeaser && "h-full"
+        )}
       >
-        <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
-          <Image
-            src={item.image}
-            alt={item.imageAlt}
-            width={1200}
-            height={900}
-            loading="eager"
-            sizes="(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-          />
+        <button
+          type="button"
+          onClick={() => onSelect(item)}
+          className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cmyk-cyan focus-visible:ring-inset cursor-pointer flex-1 flex flex-col"
+        >
+          <div className={cn("relative w-full overflow-hidden bg-muted", item.aspectClass)}>
+            <Image
+              src={item.image}
+              alt={item.imageAlt}
+              width={1200}
+              height={900}
+              loading="eager"
+              sizes={sizes}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] group-focus-within:scale-[1.04]"
+            />
 
-          <div className="absolute top-3 left-3">
-            <Badge variant="mockup">{item.badgeText}</Badge>
+            {/* Readable contrast scrim on hover/focus-within, subtle top edge on touchscreens */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/40 via-transparent to-transparent transition-opacity duration-300 max-md:opacity-90 [@media(hover:none)]:opacity-90 md:opacity-0 md:bg-gradient-to-t md:from-ink/70 md:via-ink/15 md:to-ink/45 group-hover:opacity-100 group-focus-within:opacity-100"
+            />
+
+            {/* Category overlay badge revealed on image hover/focus-within (subtle on touchscreens) */}
+            <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-start">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-pure/20 bg-ink/85 px-3 py-1 font-sans text-[10px] sm:text-[11px] font-semibold tracking-[0.1em] uppercase text-pure backdrop-blur-sm shadow-sm transition-all duration-300 opacity-0 -translate-y-1 max-md:opacity-95 max-md:translate-y-0 [@media(hover:none)]:opacity-95 [@media(hover:none)]:translate-y-0 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0">
+                <span className="h-1.5 w-1.5 rounded-full bg-cmyk-cyan shrink-0" aria-hidden="true" />
+                {item.categoryLabel}
+              </span>
+            </div>
+
+            {/* Inspect spec CTA pill */}
+            <div className="pointer-events-none absolute inset-x-3 bottom-3 flex justify-end">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-pure px-3.5 py-1.5 text-[11px] font-bold tracking-[0.12em] uppercase text-ink opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 shadow-md">
+                <Eye className="h-3.5 w-3.5 text-cmyk-magenta" aria-hidden="true" />
+                Inspect Spec
+              </span>
+            </div>
           </div>
 
-          <div className="absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover:bg-ink/15 flex items-end justify-end p-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-pure px-3.5 py-1.5 text-[11px] font-bold tracking-[0.12em] uppercase text-ink opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 shadow-md">
-              <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-              Inspect Spec
-            </span>
-          </div>
-        </div>
-
-        <div className="p-5 md:p-6 space-y-2 flex-1 flex flex-col justify-between">
-          <div className="space-y-1.5">
-            <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-print-red">
-              {item.categoryLabel}
-            </p>
+          <div className="p-5 md:p-6 space-y-2 flex-1 flex flex-col justify-between">
             <h3 className="font-display text-lg md:text-xl font-bold tracking-tight text-ink">
               {item.title}
             </h3>
+            <p className="text-sm text-ink-secondary line-clamp-2 pt-0.5">{item.description}</p>
           </div>
-          <p className="text-sm text-ink-secondary line-clamp-2 pt-1">{item.description}</p>
-        </div>
-      </button>
+        </button>
+      </div>
     </motion.article>
   );
 }
