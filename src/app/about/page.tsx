@@ -93,8 +93,8 @@ export default function AboutPage() {
             <div className="rounded-xs border border-border bg-pure p-3 card-shadow">
               <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                 <Image
-                  src="/assets/machinery/studio-finishing-press-v2.webp"
-                  alt="Print finishing and bookbinding workshop with presses and paper stock drawers"
+                  src="/assets/machinery/studio-finishing-press-v3.webp"
+                  alt="Sunlit print finishing and bookbinding studio bench with paper guillotine, rotary creaser, wire-o catalogues, and bound books"
                   width={1200}
                   height={900}
                   loading="eager"

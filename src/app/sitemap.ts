@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [
         `${baseUrl}/assets/hero/hero-fallback.webp`,
         `${baseUrl}/assets/machinery/studio-print-craft-v2.webp`,
-        `${baseUrl}/assets/machinery/studio-finishing-press-v2.webp`,
+        `${baseUrl}/assets/machinery/studio-finishing-press-v3.webp`,
       ],
     },
     {

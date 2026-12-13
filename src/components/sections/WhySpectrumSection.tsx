@@ -70,8 +70,8 @@ export function WhySpectrumSection({
               <div className="relative overflow-hidden rounded-xs border border-border bg-pure p-3 md:p-4 card-shadow">
                 <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                   <Image
-                    src="/assets/machinery/studio-finishing-press-v2.webp"
-                    alt="Commercial print finishing and binding workshop with presses, flat-file paper drawers, and stacked signatures"
+                    src="/assets/machinery/studio-finishing-press-v3.webp"
+                    alt="Sunlit print finishing and bookbinding studio bench with paper guillotine, rotary creaser, wire-o catalogues, and bound books with CMYK spine bars"
                     width={1200}
                     height={900}
                     loading="eager"
