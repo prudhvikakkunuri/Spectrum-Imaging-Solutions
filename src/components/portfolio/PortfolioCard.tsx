@@ -110,11 +110,11 @@ export function PortfolioCard({
             </div>
           </div>
 
-          <div className="p-5 md:p-6 space-y-2 flex-1 flex flex-col justify-between">
+          <div className="p-5 md:p-6 space-y-2.5 flex-1 flex flex-col">
             <h3 className="font-display text-lg md:text-xl font-bold tracking-tight text-ink">
               {item.title}
             </h3>
-            <p className="text-sm text-ink-secondary line-clamp-2 pt-0.5">{item.description}</p>
+            <p className="text-sm text-ink-secondary line-clamp-2">{item.description}</p>
           </div>
         </button>
       </div>
