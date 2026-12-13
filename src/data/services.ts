@@ -30,9 +30,9 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     tagline: "Commercial volume, rapid digital turnaround & architectural scale.",
     description:
       "Colour-calibrated offset printing, agile digital printing, and crisp large-format output in Hyderabad tailored to every sheet size, substrate, and campaign schedule.",
-    image: "/assets/products/prod-print-production-v2.webp",
+    image: "/assets/products/prod-print-production-v3.webp",
     imageAlt:
-      "Commercial printing press rollers feeding a freshly printed full-colour sheet during production",
+      "Four-colour CMYK commercial offset printing press alongside a wide-format roll-to-roll digital printer and paper stock pallets",
     services: [
       {
         id: "offset-printing",
