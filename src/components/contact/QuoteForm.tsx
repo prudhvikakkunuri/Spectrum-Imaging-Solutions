@@ -294,7 +294,7 @@ export function QuoteForm() {
           ].map((opt) => (
             <label
               key={opt.value}
-              className="flex items-center gap-2.5 rounded-sm border border-border bg-paper px-3.5 py-3 text-xs font-medium text-ink cursor-pointer transition-colors hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-pure has-[:checked]:ring-1 has-[:checked]:ring-ink"
+              className="flex min-h-11 items-center gap-2.5 rounded-sm border border-border bg-paper px-3.5 py-3 text-xs font-medium text-ink cursor-pointer transition-colors hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-pure has-[:checked]:ring-1 has-[:checked]:ring-ink"
             >
               <input
                 type="radio"

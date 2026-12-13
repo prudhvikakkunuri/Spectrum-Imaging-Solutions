@@ -26,7 +26,7 @@ export function ProjectDetailModal({ item, onOpenChange }: ProjectDetailModalPro
       <DialogContent>
         {item ? (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-start">
-            <div className="md:col-span-7 relative aspect-[4/3] overflow-hidden rounded-xs border border-border bg-muted min-w-0">
+            <div className="md:col-span-6 relative aspect-[4/3] overflow-hidden rounded-xs border border-border bg-muted min-w-0">
               <Image
                 src={item.image}
                 alt={item.imageAlt}
@@ -37,7 +37,7 @@ export function ProjectDetailModal({ item, onOpenChange }: ProjectDetailModalPro
               />
             </div>
 
-            <div className="md:col-span-5 space-y-4 md:pr-8 min-w-0">
+            <div className="md:col-span-6 space-y-4 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="red">{item.categoryLabel}</Badge>
                 <Badge variant="verify">{item.badgeText}</Badge>
@@ -66,7 +66,7 @@ export function ProjectDetailModal({ item, onOpenChange }: ProjectDetailModalPro
               </p>
 
               <div className="pt-1">
-                <Button asChild className="w-full">
+                <Button asChild className="w-full whitespace-normal h-auto py-3">
                   <Link href={`/contact?service=${encodeURIComponent(item.categoryLabel)}`}>
                     Request Similar Print Quote
                     <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />

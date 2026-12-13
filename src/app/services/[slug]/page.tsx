@@ -43,7 +43,31 @@ export async function generateMetadata({
   });
 }
 
-export default async function ServiceDetailPage({
+function ServiceDetailFallback() {
+  return (
+    <div className="bg-paper min-h-[70vh] py-12 sm:py-16 md:py-20">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-5 md:px-10 lg:px-14 space-y-6">
+        <div className="h-4 w-48 rounded-xs bg-muted" />
+        <div className="h-12 w-3/4 rounded-xs bg-muted" />
+        <div className="h-24 w-2/3 rounded-xs bg-muted" />
+      </div>
+    </div>
+  );
+}
+
+export default function ServiceDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <React.Suspense fallback={<ServiceDetailFallback />}>
+      <ServiceDetailContent params={params} />
+    </React.Suspense>
+  );
+}
+
+async function ServiceDetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;

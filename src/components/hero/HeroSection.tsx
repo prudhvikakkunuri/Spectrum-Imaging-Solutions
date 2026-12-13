@@ -216,7 +216,7 @@ export function HeroSection() {
                       setOverride3D(true);
                     }
                   }}
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-paper/90 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase text-ink-secondary transition-colors hover:border-ink hover:text-ink cursor-pointer"
+                  className="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-full border border-border bg-paper/90 px-4 py-2 sm:py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase text-ink-secondary transition-colors hover:border-ink hover:text-ink cursor-pointer"
                 >
                   {show3DCanvas ? (
                     <>

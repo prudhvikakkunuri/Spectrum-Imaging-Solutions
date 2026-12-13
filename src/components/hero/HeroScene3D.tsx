@@ -46,10 +46,29 @@ function SpectrumClusterModel({
 
   const clonedScene = useMemo(() => {
     const clone = scene.clone(true);
+    const flippedGeometries = new Map<THREE.BufferGeometry, THREE.BufferGeometry>();
+
     clone.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
-        child.castShadow = true;
-        child.receiveShadow = true;
+        const mesh = child as THREE.Mesh;
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+
+        if (mesh.geometry) {
+          let flipped = flippedGeometries.get(mesh.geometry);
+          if (!flipped) {
+            flipped = mesh.geometry.clone();
+            const uv = flipped.attributes.uv;
+            if (uv) {
+              for (let i = 0; i < uv.count; i++) {
+                uv.setY(i, 1 - uv.getY(i));
+              }
+              uv.needsUpdate = true;
+            }
+            flippedGeometries.set(mesh.geometry, flipped);
+          }
+          mesh.geometry = flipped;
+        }
       }
     });
     return clone;
@@ -97,7 +116,7 @@ function SpectrumClusterModel({
   });
 
   return (
-    <group ref={rigRef} position={[0, 0.22, 0]} scale={0.96}>
+    <group ref={rigRef} position={[0, 0.02, 0]} scale={0.86}>
       <primitive object={clonedScene} />
     </group>
   );
@@ -114,7 +133,7 @@ export default function HeroScene3D({
     <Canvas
       shadows
       dpr={[1, 2]}
-      camera={{ position: [0.1, 1.35, 5.75], fov: 36, near: 0.1, far: 40 }}
+      camera={{ position: [0.1, 1.25, 6.2], fov: 36, near: 0.1, far: 40 }}
       gl={{
         antialias: true,
         alpha: true,

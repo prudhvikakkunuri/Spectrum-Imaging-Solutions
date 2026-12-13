@@ -55,7 +55,7 @@ export default function ServicesPage() {
               <a
                 key={g.id}
                 href={`#${g.id}`}
-                className="rounded-2xl sm:rounded-full border border-border bg-paper px-3.5 sm:px-4 py-2 text-[11px] sm:text-xs font-semibold tracking-[0.08em] sm:tracking-[0.12em] uppercase text-ink transition-colors hover:border-ink hover:bg-ink hover:text-pure"
+                className="inline-flex min-h-11 sm:min-h-9 items-center rounded-2xl sm:rounded-full border border-border bg-paper px-3.5 sm:px-4 py-2 text-[11px] sm:text-xs font-semibold tracking-[0.08em] sm:tracking-[0.12em] uppercase text-ink transition-colors hover:border-ink hover:bg-ink hover:text-pure"
               >
                 {g.code}. {g.title}
               </a>
@@ -167,11 +167,11 @@ export default function ServicesPage() {
                           </ul>
                         </div>
 
-                        <div className="lg:col-span-3 flex flex-wrap lg:justify-end gap-2 min-w-0">
-                          <Button asChild variant="secondary" size="sm" className="w-full lg:w-auto">
+                        <div className="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col xl:flex-row lg:justify-end gap-2 min-w-0">
+                          <Button asChild variant="secondary" size="sm" className="w-full sm:flex-1 lg:w-full xl:w-auto">
                             <Link href={`/services/${svc.id}`}>Details</Link>
                           </Button>
-                          <Button asChild variant="outline" size="sm" className="w-full lg:w-auto">
+                          <Button asChild variant="outline" size="sm" className="w-full sm:flex-1 lg:w-full xl:w-auto">
                             <Link href={`/contact?service=${encodeURIComponent(svc.name)}`}>
                               Request Quote
                               <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -223,11 +223,11 @@ export default function ServicesPage() {
                           </ul>
                         </div>
 
-                        <div className="pt-6 flex flex-col sm:flex-row gap-2.5">
-                          <Button asChild variant="secondary" size="sm" className="w-full sm:flex-1">
+                        <div className="pt-6 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-2.5">
+                          <Button asChild variant="secondary" size="sm" className="w-full sm:flex-1 lg:w-full xl:flex-1">
                             <Link href={`/services/${svc.id}`}>Service Details</Link>
                           </Button>
-                          <Button asChild variant="outline" size="sm" className="w-full sm:flex-1">
+                          <Button asChild variant="outline" size="sm" className="w-full sm:flex-1 lg:w-full xl:flex-1">
                             <Link href={`/contact?service=${encodeURIComponent(svc.name)}`}>
                               Request Quote
                               <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

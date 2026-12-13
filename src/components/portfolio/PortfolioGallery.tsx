@@ -84,7 +84,7 @@ export function PortfolioGallery({ variant = "full" }: PortfolioGalleryProps) {
                   type="button"
                   onClick={() => setActiveCategory(category.id)}
                   className={cn(
-                    "group relative inline-flex min-h-10 items-center justify-center overflow-hidden rounded-xs px-3 sm:px-4 py-2 font-sans text-[11px] sm:text-xs font-semibold tracking-[0.07em] sm:tracking-[0.1em] uppercase transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cmyk-cyan",
+                    "group relative inline-flex min-h-11 sm:min-h-10 items-center justify-center overflow-hidden rounded-xs px-3 sm:px-4 py-2 font-sans text-[11px] sm:text-xs font-semibold tracking-[0.07em] sm:tracking-[0.1em] uppercase transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cmyk-cyan",
                     isSelected
                       ? "bg-ink text-pure border border-ink"
                       : "border border-border bg-pure text-ink-secondary hover:border-cmyk-cyan hover:text-ink"
