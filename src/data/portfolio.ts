@@ -96,21 +96,21 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: "demo-business-01",
-    title: "Embossed Cotton Business Cards & Stationery",
+    title: "CMYK Visiting Cards & Embossed Corporate Stationery",
     category: "business-printing",
     categoryLabel: "Business printing",
     isMockup: true,
     badgeText: "Demonstration Mockup",
     description:
-      "Heavyweight business cards and corporate stationery prepared for crisp ink legibility, blind embossing, and precision guillotining.",
+      "Full-colour geometric visiting cards paired with embossed letterheads, envelopes, stitched notebooks, and metallic finish swatch options.",
     printSpecs: [
-      "Items: Business cards, letterheads & presentation folders",
-      "Detailing: Blind embossing, scoring & specialty finishes",
+      "Items: Visiting cards, letterheads & corporate envelopes",
+      "Detailing: Blind embossing, scoring & metallic foil finishes",
       "Stock: Heavyweight matte, art card & textured cotton stocks",
     ],
-    image: "/assets/portfolio/portfolio-business-v3.webp",
+    image: "/assets/portfolio/portfolio-business-v4.webp",
     imageAlt:
-      "Spectrum debossed cotton business cards, matching letterhead, envelopes, stitched booklet, and metallic finish swatch fan",
+      "Spectrum full-colour CMYK geometric visiting cards alongside debossed cotton letterhead, envelopes, stitched notebook, and metallic foil swatch fan",
     aspectClass: "aspect-[4/3]",
   },
   {

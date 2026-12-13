@@ -58,7 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         `${baseUrl}/assets/portfolio/portfolio-brochures-v3.webp`,
         `${baseUrl}/assets/portfolio/portfolio-books-v2.webp`,
         `${baseUrl}/assets/portfolio/portfolio-packaging-v2.webp`,
-        `${baseUrl}/assets/portfolio/portfolio-business-v3.webp`,
+        `${baseUrl}/assets/portfolio/portfolio-business-v4.webp`,
         `${baseUrl}/assets/portfolio/portfolio-large-format-v3.webp`,
         `${baseUrl}/assets/portfolio/portfolio-signage-v2.webp`,
       ],
