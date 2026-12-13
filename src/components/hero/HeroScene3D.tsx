@@ -116,7 +116,7 @@ function SpectrumClusterModel({
   });
 
   return (
-    <group ref={rigRef} position={[0, 0.02, 0]} scale={0.86}>
+    <group ref={rigRef} position={[0, -0.14, 0]} scale={0.82}>
       <primitive object={clonedScene} />
     </group>
   );

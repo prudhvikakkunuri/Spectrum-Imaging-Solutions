@@ -34,14 +34,13 @@ const DialogContent = React.forwardRef<
     <DialogOverlay />
     <DialogPrimitive.Content
       ref={ref}
-      data-lenis-prevent
       className={cn(
-        "fixed left-1/2 top-1/2 z-50 w-[94vw] max-w-4xl -translate-x-1/2 -translate-y-1/2 rounded-sm border border-border bg-pure p-4 sm:p-6 md:p-7 shadow-2xl focus:outline-none max-h-[88vh] overflow-y-auto overscroll-contain",
+        "fixed left-1/2 top-1/2 z-50 flex w-[94vw] max-w-4xl max-h-[88vh] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-sm border border-border bg-pure p-0 shadow-2xl focus:outline-none",
         className
       )}
       {...props}
     >
-      <div className="sticky top-0 z-20 -mx-4 -mt-4 mb-3 flex justify-end bg-pure/95 px-4 pt-3 pb-2 backdrop-blur-xs sm:-mx-6 sm:-mt-6 sm:px-6 sm:pt-4 md:-mx-7 md:-mt-7 md:px-7">
+      <div className="shrink-0 flex justify-end bg-pure px-4 pt-3 pb-1 sm:px-6 md:px-7">
         <DialogPrimitive.Close
           aria-label="Close modal"
           className="inline-flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-border bg-pure text-ink shadow-xs transition-colors hover:bg-ink hover:text-pure focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-print-cyan cursor-pointer"
@@ -49,7 +48,12 @@ const DialogContent = React.forwardRef<
           <X className="h-4 w-4" />
         </DialogPrimitive.Close>
       </div>
-      {children}
+      <div
+        data-lenis-prevent
+        className="flex-1 overflow-y-auto overscroll-contain p-4 pt-2 sm:p-6 sm:pt-3 md:p-7 md:pt-3"
+      >
+        {children}
+      </div>
     </DialogPrimitive.Content>
   </DialogPortal>
 ));
