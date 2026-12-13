@@ -51,9 +51,9 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "Stock: Matte & silk coated commercial paper stocks",
       "Process: 4-colour CMYK offset or short-run digital",
     ],
-    image: "/assets/portfolio/portfolio-brochures-v2.webp",
+    image: "/assets/portfolio/portfolio-brochures-v3.webp",
     imageAlt:
-      "Open printed corporate brochure displaying structured typography and colour process diagrams",
+      "Spectrum editorial brochure spread, folded menu leaflet, corporate stationery, open catalogue, and coordinated packaging pieces",
     aspectClass: "aspect-[4/3]",
   },
   {
@@ -108,9 +108,9 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "Detailing: Blind embossing, scoring & specialty finishes",
       "Stock: Heavyweight matte, art card & textured cotton stocks",
     ],
-    image: "/assets/portfolio/portfolio-business-v2.webp",
+    image: "/assets/portfolio/portfolio-business-v3.webp",
     imageAlt:
-      "Four crisp heavyweight white business cards arranged beside a steel embosser press",
+      "Spectrum debossed cotton business cards, matching letterhead, envelopes, stitched booklet, and metallic finish swatch fan",
     aspectClass: "aspect-[4/3]",
   },
   {
@@ -127,9 +127,9 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       "Media: Star flex, vinyl, backlit film & poster stock",
       "Application: Exhibitions, events & retail campaigns",
     ],
-    image: "/assets/portfolio/portfolio-large-format-v2.webp",
+    image: "/assets/portfolio/portfolio-large-format-v3.webp",
     imageAlt:
-      "Industrial wide-format roll printer printing a full-colour vinyl banner with CMYK ink lines",
+      "Wide-format roll-to-roll commercial printer producing full-colour vinyl banners and flex graphics in the print workshop",
     aspectClass: "aspect-[4/3]",
   },
   {

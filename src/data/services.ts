@@ -181,9 +181,9 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     tagline: "Tactile print objects people keep, unbox, and read.",
     description:
       "From multi-panel brochures and spiral-bound catalogues to rigid structural boxes and editorial books built for lasting physical presence.",
-    image: "/assets/products/prod-packaging-boxes-v2.webp",
+    image: "/assets/products/prod-packaging-boxes-v3.webp",
     imageAlt:
-      "Stacked corrugated packaging cartons, flat die-cut sheets, and custom pouches ready for commercial print",
+      "Spectrum matte-black magnetic rigid packaging box, kraft carry bag, printed pouch, cosmetic carton, open catalogue, and business cards",
     services: [
       {
         id: "brochures-catalogues",
@@ -267,9 +267,9 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     tagline: "Environmental presence, signage systems & precision finishing.",
     description:
       "Extend your brand identity from the desktop into flex banners, indoor/outdoor signage works, retail environments, and precision print finishing.",
-    image: "/assets/products/prod-visual-signage-v2.webp",
+    image: "/assets/products/prod-visual-signage-v3.webp",
     imageAlt:
-      "Precision signage plotter head cutting clean architectural vinyl lettering and display graphics",
+      "Spectrum studio signage showcase featuring a roll-up exhibition standee, acrylic, ACP and foam board signs, and vinyl flex banner",
     services: [
       {
         id: "flex-banner-printing",
