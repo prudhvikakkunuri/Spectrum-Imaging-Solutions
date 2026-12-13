@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   PORTFOLIO_CATEGORIES,
@@ -17,52 +17,17 @@ interface PortfolioGalleryProps {
   variant?: "teaser" | "full";
 }
 
-function getGridItemClass(
-  item: PortfolioItem,
-  isTeaser: boolean,
-  isAllCategory: boolean
-): string {
-  if (isTeaser) {
-    return item.id === "demo-large-format-01" ? "md:col-span-2 lg:col-span-1" : "";
-  }
-
-  if (item.id === "demo-large-format-01") {
-    return isAllCategory ? "md:col-span-2 md:order-6 lg:order-5" : "md:col-span-2";
-  }
-
-  if (item.id === "demo-signage-01" && isAllCategory) {
-    return "md:order-5 lg:order-6";
-  }
-
-  return "";
-}
-
 export function PortfolioGallery({ variant = "full" }: PortfolioGalleryProps) {
   const [activeCategory, setActiveCategory] = useState<PortfolioCategoryId>("all");
   const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null);
-  const [isDesktopGrid, setIsDesktopGrid] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const isTeaser = variant === "teaser";
-
-  useEffect(() => {
-    if (isTeaser || typeof window === "undefined") return;
-
-    const mediaQuery = window.matchMedia("(min-width: 768px)");
-    const syncViewport = () => setIsDesktopGrid(mediaQuery.matches);
-    syncViewport();
-
-    mediaQuery.addEventListener("change", syncViewport);
-    return () => mediaQuery.removeEventListener("change", syncViewport);
-  }, [isTeaser]);
 
   const visibleItems = isTeaser
     ? PORTFOLIO_ITEMS.filter((item) => item.featuredOnHome).slice(0, 3)
     : activeCategory === "all"
       ? PORTFOLIO_ITEMS
       : PORTFOLIO_ITEMS.filter((item) => item.category === activeCategory);
-
-  const isAllCategory = activeCategory === "all";
-  const useMasonry = !isTeaser && isDesktopGrid && visibleItems.length > 1;
 
   return (
     <div className={isTeaser ? "" : "space-y-8 sm:space-y-10"}>
@@ -130,27 +95,11 @@ export function PortfolioGallery({ variant = "full" }: PortfolioGalleryProps) {
         </>
       ) : null}
 
-      {/* Varied / Masonry CSS Grid */}
-      <div
-        className={cn(
-          "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 grid-flow-dense",
-          isTeaser
-            ? "gap-5 sm:gap-7"
-            : useMasonry
-              ? "gap-x-6 gap-y-6 md:gap-y-0 md:auto-rows-[8px]"
-              : "gap-6"
-        )}
-      >
+      {/* Aligned Uniform 4:3 Grid */}
+      <div className="grid grid-cols-1 gap-5 sm:gap-7 md:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {visibleItems.map((item) => (
-            <PortfolioCard
-              key={item.id}
-              item={item}
-              onSelect={setSelectedItem}
-              isTeaser={isTeaser}
-              enableMasonry={useMasonry}
-              className={getGridItemClass(item, isTeaser, isAllCategory)}
-            />
+            <PortfolioCard key={item.id} item={item} onSelect={setSelectedItem} />
           ))}
         </AnimatePresence>
       </div>

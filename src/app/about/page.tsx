@@ -90,7 +90,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="rounded-xs border border-border bg-pure p-3 card-shadow sm:mt-8">
+            <div className="rounded-xs border border-border bg-pure p-3 card-shadow">
               <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                 <Image
                   src="/assets/machinery/studio-finishing-press-v2.webp"

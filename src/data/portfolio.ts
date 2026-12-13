@@ -79,9 +79,9 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     image: "/assets/portfolio/portfolio-books-v3.webp",
     imageAlt:
       "Stacked linen and exposed-spine thread-sewn art books alongside an open full-bleed architectural photography spread on warm studio backdrop",
-    width: 900,
-    height: 1200,
-    aspectClass: "aspect-[3/4]",
+    width: 1200,
+    height: 900,
+    aspectClass: "aspect-[4/3]",
   },
   {
     id: "demo-packaging-01",
@@ -101,8 +101,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     imageAlt:
       "Custom matte-white and natural kraft corrugated mailer boxes and folding cartons printed with CMYK colour bars and registration marks",
     width: 1200,
-    height: 1200,
-    aspectClass: "aspect-square",
+    height: 900,
+    aspectClass: "aspect-[4/3]",
   },
   {
     id: "demo-business-01",
@@ -122,8 +122,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     imageAlt:
       "CMYK geometric visiting cards alongside blind-embossed cotton letterheads, matching envelopes, stitched black notebook, and metallic foil swatch fan",
     width: 1200,
-    height: 960,
-    aspectClass: "aspect-[5/4]",
+    height: 900,
+    aspectClass: "aspect-[4/3]",
     featuredOnHome: true,
   },
   {
@@ -143,9 +143,9 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     image: "/assets/portfolio/portfolio-large-format-v4.webp",
     imageAlt:
       "Wide-format roll-to-roll commercial printer outputting a vibrant CMYK geometric exhibition banner in a daylight print workshop",
-    width: 1600,
+    width: 1200,
     height: 900,
-    aspectClass: "aspect-[16/9]",
+    aspectClass: "aspect-[4/3]",
     featuredOnHome: true,
   },
   {

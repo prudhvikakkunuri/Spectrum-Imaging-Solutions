@@ -73,8 +73,8 @@ export function ServicesSection() {
               >
                 <div className={cn("h-1 w-full", accent.bar)} aria-hidden="true" />
 
-                <div className="p-5 sm:p-6 md:p-8 space-y-5 sm:space-y-6 flex-1 flex flex-col justify-between min-w-0">
-                  <div className="space-y-3 sm:space-y-4 min-w-0">
+                <div className="p-5 sm:p-6 md:p-8 flex-1 flex flex-col gap-5 sm:gap-6 min-w-0">
+                  <div className="space-y-3 sm:space-y-4 min-w-0 md:min-h-[148px]">
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={cn(
@@ -102,32 +102,30 @@ export function ServicesSection() {
                     </p>
                   </div>
 
-                  <div className="space-y-5">
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-xs border border-border/80 bg-pure">
-                      <Image
-                        src={group.image}
-                        alt={group.imageAlt}
-                        width={1200}
-                        height={750}
-                        loading="eager"
-                        sizes="(min-width: 768px) 44vw, 100vw"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
-
-                    <ul className="flex flex-wrap gap-2 pt-1">
-                      {group.services.map((svc) => (
-                        <li key={svc.id}>
-                          <Link
-                            href={`/services/${svc.id}`}
-                            className="inline-flex min-h-11 sm:min-h-8 items-center rounded-full border border-border bg-pure px-4 sm:px-3.5 py-2 sm:py-1.5 text-xs font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-pure"
-                          >
-                            {svc.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xs border border-border/80 bg-pure">
+                    <Image
+                      src={group.image}
+                      alt={group.imageAlt}
+                      width={1200}
+                      height={750}
+                      loading="eager"
+                      sizes="(min-width: 768px) 44vw, 100vw"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
                   </div>
+
+                  <ul className="mt-auto flex flex-wrap gap-2 pt-1">
+                    {group.services.map((svc) => (
+                      <li key={svc.id}>
+                        <Link
+                          href={`/services/${svc.id}`}
+                          className="inline-flex min-h-11 sm:min-h-8 items-center rounded-full border border-border bg-pure px-4 sm:px-3.5 py-2 sm:py-1.5 text-xs font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-pure"
+                        >
+                          {svc.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </article>
             );

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useLayoutEffect, useRef, useState } from "react";
+import React from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Eye } from "lucide-react";
@@ -8,51 +8,19 @@ import type { PortfolioItem } from "@/data/portfolio";
 import { RegistrationMark } from "@/components/ui/RegistrationMark";
 import { cn } from "@/lib/utils";
 
-const MASONRY_ROW_UNIT_PX = 8;
-const MASONRY_ROW_GAP_PX = 24;
-
 interface PortfolioCardProps {
   item: PortfolioItem;
   onSelect: (item: PortfolioItem) => void;
-  isTeaser?: boolean;
-  enableMasonry?: boolean;
   className?: string;
 }
 
 export function PortfolioCard({
   item,
   onSelect,
-  isTeaser = false,
-  enableMasonry = false,
   className,
 }: PortfolioCardProps) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [rowSpan, setRowSpan] = useState<number | undefined>(undefined);
   const shouldReduceMotion = useReducedMotion();
-  const isLargeFormat = item.category === "large-format";
-
-  useLayoutEffect(() => {
-    if (!enableMasonry) return;
-    const el = cardRef.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
-
-    const observer = new ResizeObserver(() => {
-      const height = el.offsetHeight;
-      if (height <= 0) return;
-      const nextSpan = Math.ceil((height + MASONRY_ROW_GAP_PX) / MASONRY_ROW_UNIT_PX);
-      setRowSpan((prev) => (prev === nextSpan ? prev : nextSpan));
-    });
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [enableMasonry, item.aspectClass]);
-
-  const sizes =
-    !isTeaser && isLargeFormat
-      ? "(min-width: 1024px) 62vw, (min-width: 768px) 92vw, 100vw"
-      : isTeaser && isLargeFormat
-        ? "(min-width: 1024px) 30vw, (min-width: 768px) 92vw, 100vw"
-        : "(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw";
+  const sizes = "(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw";
 
   return (
     <motion.article
@@ -60,19 +28,9 @@ export function PortfolioCard({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: shouldReduceMotion ? 0 : 0.26, ease: "easeOut" }}
-      style={enableMasonry && rowSpan ? { gridRowEnd: `span ${rowSpan}` } : undefined}
-      className={cn(
-        enableMasonry ? "md:pb-6" : isTeaser ? "h-full" : "",
-        className
-      )}
+      className={cn("h-full", className)}
     >
-      <div
-        ref={cardRef}
-        className={cn(
-          "group relative flex flex-col overflow-hidden rounded-xs border border-border bg-pure card-shadow transition-shadow hover:shadow-xl focus-within:shadow-xl",
-          isTeaser && "h-full"
-        )}
-      >
+      <div className="group relative flex h-full flex-col overflow-hidden rounded-xs border border-border bg-pure card-shadow transition-shadow hover:shadow-xl focus-within:shadow-xl">
         <button
           type="button"
           onClick={() => onSelect(item)}

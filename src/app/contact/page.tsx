@@ -143,7 +143,7 @@ export default function ContactPage() {
                   />
                 </div>
 
-                <div className="relative aspect-[16/10] h-48 sm:h-52 w-full overflow-hidden rounded-xs border border-paper/15 bg-ink">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xs border border-paper/15 bg-ink">
                   <iframe
                     title="Google Map showing Spectrum Imaging Solutions at Spectrum House, Narayanguda, Hyderabad"
                     src="https://www.google.com/maps?q=Spectrum+Imaging+Narayanguda+Hyderabad&output=embed"
