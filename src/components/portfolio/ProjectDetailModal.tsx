@@ -30,8 +30,8 @@ export function ProjectDetailModal({ item, onOpenChange }: ProjectDetailModalPro
               <Image
                 src={item.image}
                 alt={item.imageAlt}
-                width={1200}
-                height={900}
+                width={item.width}
+                height={item.height}
                 sizes="(min-width: 768px) 52vw, 92vw"
                 className="h-full w-full object-cover"
               />

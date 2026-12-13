@@ -30,9 +30,9 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     tagline: "Commercial volume, rapid digital turnaround & architectural scale.",
     description:
       "Colour-calibrated offset printing, agile digital printing, and crisp large-format output in Hyderabad tailored to every sheet size, substrate, and campaign schedule.",
-    image: "/assets/products/prod-print-production-v3.webp",
+    image: "/assets/products/prod-print-production-v4.webp",
     imageAlt:
-      "Four-colour CMYK commercial offset printing press alongside a wide-format roll-to-roll digital printer and paper stock pallets",
+      "Warm-daylight print studio with a four-colour CMYK sheetfed offset press, proof inspection console, wide-format roll-to-roll printer, and coated paper pallets",
     services: [
       {
         id: "offset-printing",
@@ -181,9 +181,9 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     tagline: "Tactile print objects people keep, unbox, and read.",
     description:
       "From multi-panel brochures and spiral-bound catalogues to rigid structural boxes and editorial books built for lasting physical presence.",
-    image: "/assets/products/prod-packaging-boxes-v3.webp",
+    image: "/assets/products/prod-packaging-boxes-v4.webp",
     imageAlt:
-      "Spectrum matte-black magnetic rigid packaging box, kraft carry bag, printed pouch, cosmetic carton, open catalogue, and business cards",
+      "Warm stone studio tabletop featuring a matte-black rigid magnetic box, sleeved folding carton, kraft carry bag, and open CMYK geometric catalogue",
     services: [
       {
         id: "brochures-catalogues",
