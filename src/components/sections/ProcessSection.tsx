@@ -53,9 +53,9 @@ export function ProcessSection({
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: listRef.current,
-            start: "top 82%",
-            end: "top 38%",
-            scrub: 0.45,
+            start: "top 88%",
+            end: "top 64%",
+            scrub: 0.35,
           },
         });
 
@@ -63,7 +63,7 @@ export function ProcessSection({
           const at = idx * 0.28;
           tl.fromTo(
             badge,
-            { scale: 0.74, opacity: 0.45 },
+            { scale: 0.82, opacity: 0.9 },
             { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(1.7)" },
             at
           );
@@ -90,34 +90,44 @@ export function ProcessSection({
       });
 
       mm.add("(max-width: 1023px)", () => {
-        const badges = gsap.utils.toArray<HTMLElement>(".process-badge", listRef.current);
-        const vLines = gsap.utils.toArray<HTMLElement>(".process-line-v", listRef.current);
+        const stages = gsap.utils.toArray<HTMLElement>(".process-stage", listRef.current);
 
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: listRef.current,
-            start: "top 82%",
-            end: "bottom 65%",
-            scrub: 0.45,
-          },
-        });
+        stages.forEach((stageEl) => {
+          const badge = stageEl.querySelector<HTMLElement>(".process-badge");
+          const vLine = stageEl.querySelector<HTMLElement>(".process-line-v");
 
-        badges.forEach((badge, idx) => {
-          const at = idx * 0.3;
-          tl.fromTo(
-            badge,
-            { scale: 0.76, opacity: 0.45 },
-            { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(1.6)" },
-            at
-          );
+          if (badge) {
+            gsap.fromTo(
+              badge,
+              { scale: 0.84, opacity: 0.9 },
+              {
+                scale: 1,
+                opacity: 1,
+                ease: "back.out(1.6)",
+                scrollTrigger: {
+                  trigger: stageEl,
+                  start: "top 92%",
+                  end: "top 74%",
+                  scrub: 0.3,
+                },
+              }
+            );
+          }
 
-          const line = vLines[idx];
-          if (line) {
-            tl.fromTo(
-              line,
+          if (vLine) {
+            gsap.fromTo(
+              vLine,
               { scaleY: 0 },
-              { scaleY: 1, duration: 0.28, ease: "none" },
-              at + 0.08
+              {
+                scaleY: 1,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: stageEl,
+                  start: "top 84%",
+                  end: "bottom 68%",
+                  scrub: 0.35,
+                },
+              }
             );
           }
         });
@@ -189,7 +199,7 @@ export function ProcessSection({
             return (
               <li
                 key={item.step}
-                className="relative flex flex-col lg:block pl-14 sm:pl-16 lg:pl-0 min-w-0"
+                className="process-stage relative flex flex-col lg:block pl-14 sm:pl-16 lg:pl-0 min-w-0"
               >
                 {/* Mobile vertical spine segment connecting stage i to stage i+1 */}
                 {!isLast ? (
