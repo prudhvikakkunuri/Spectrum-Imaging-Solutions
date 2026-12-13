@@ -11,9 +11,9 @@ const badgeVariants = cva(
         dark: "bg-ink text-pure",
         mockup: "bg-pure/95 text-ink border border-ink/15 backdrop-blur-sm",
         verify: "bg-print-yellow/20 text-ink border border-print-yellow/60",
-        red: "bg-print-red/10 text-print-red border border-print-red/25",
-        cyan: "bg-print-cyan/10 text-print-cyan border border-print-cyan/25",
-        green: "bg-print-green/10 text-print-green border border-print-green/25",
+        red: "bg-print-red/10 text-[#c42b1e] border border-print-red/25",
+        cyan: "bg-print-cyan/10 text-[#006d9e] border border-print-cyan/25",
+        green: "bg-print-green/10 text-[#136d4e] border border-print-green/25",
       },
     },
     defaultVariants: {

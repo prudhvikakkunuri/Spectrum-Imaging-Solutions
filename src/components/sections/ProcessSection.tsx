@@ -199,7 +199,7 @@ export function ProcessSection({
             return (
               <li
                 key={item.step}
-                className="process-stage relative flex flex-col lg:block pl-14 sm:pl-16 lg:pl-0 min-w-0"
+                className="process-stage relative flex flex-col pl-14 sm:pl-16 lg:pl-0 min-w-0"
               >
                 {/* Mobile vertical spine segment connecting stage i to stage i+1 */}
                 {!isLast ? (
@@ -220,7 +220,8 @@ export function ProcessSection({
                 <div className="lg:relative lg:flex lg:items-center lg:mb-6">
                   <span
                     className={cn(
-                      "process-badge absolute left-0 top-5 lg:static z-20 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-display text-xs font-extrabold tracking-widest text-pure tabular-nums ring-4 will-change-transform",
+                      "process-badge absolute left-0 top-5 lg:static z-20 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-display text-xs font-extrabold tracking-widest tabular-nums ring-4 will-change-transform",
+                      item.step === "03" ? "text-ink" : "text-pure",
                       ringSurface
                     )}
                     style={{ backgroundColor: item.accent }}
@@ -254,7 +255,7 @@ export function ProcessSection({
                 {/* Stage content card */}
                 <div
                   className={cn(
-                    "process-step-card relative flex flex-col justify-between rounded-xs border border-border p-5 sm:p-6 md:p-7 card-shadow min-w-0 lg:min-h-[210px]",
+                    "process-step-card relative flex flex-col justify-between lg:flex-1 rounded-xs border border-border p-5 sm:p-6 md:p-7 card-shadow min-w-0 lg:min-h-[210px]",
                     !isTeaser && "lg:min-h-[268px]",
                     cardSurface
                   )}

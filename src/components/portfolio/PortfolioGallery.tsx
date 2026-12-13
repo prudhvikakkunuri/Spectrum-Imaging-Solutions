@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   PORTFOLIO_CATEGORIES,
   PORTFOLIO_ITEMS,
@@ -41,6 +41,7 @@ export function PortfolioGallery({ variant = "full" }: PortfolioGalleryProps) {
   const [activeCategory, setActiveCategory] = useState<PortfolioCategoryId>("all");
   const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null);
   const [isDesktopGrid, setIsDesktopGrid] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
   const isTeaser = variant === "teaser";
 
   useEffect(() => {
@@ -83,7 +84,7 @@ export function PortfolioGallery({ variant = "full" }: PortfolioGalleryProps) {
                   type="button"
                   onClick={() => setActiveCategory(category.id)}
                   className={cn(
-                    "group relative overflow-hidden rounded-xs px-3.5 sm:px-4 py-2 font-sans text-[11px] sm:text-xs font-semibold tracking-[0.08em] sm:tracking-[0.1em] uppercase transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cmyk-cyan",
+                    "group relative inline-flex min-h-11 sm:min-h-10 items-center justify-center overflow-hidden rounded-xs px-3 sm:px-4 py-2 font-sans text-[11px] sm:text-xs font-semibold tracking-[0.07em] sm:tracking-[0.1em] uppercase transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cmyk-cyan",
                     isSelected
                       ? "bg-ink text-pure border border-ink"
                       : "border border-border bg-pure text-ink-secondary hover:border-cmyk-cyan hover:text-ink"
@@ -92,9 +93,13 @@ export function PortfolioGallery({ variant = "full" }: PortfolioGalleryProps) {
                   <span className="relative z-10">{category.label}</span>
                   {isSelected ? (
                     <motion.span
-                      layoutId="portfolio-tab-underline"
+                      layoutId="portfolio-active-tab"
                       aria-hidden="true"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 420, damping: 34 }
+                      }
                       className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-cmyk-cyan via-cmyk-magenta to-cmyk-yellow"
                     />
                   ) : (

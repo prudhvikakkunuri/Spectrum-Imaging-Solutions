@@ -12,8 +12,8 @@ import { revealElementsOnScroll } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const ACCENT_MAP = {
-  red: { bar: "bg-print-red", badge: "text-print-red", borderHover: "hover:border-print-red/50" },
-  cyan: { bar: "bg-print-cyan", badge: "text-print-cyan", borderHover: "hover:border-print-cyan/50" },
+  red: { bar: "bg-print-red", badge: "text-[#c42b1e]", borderHover: "hover:border-print-red/50" },
+  cyan: { bar: "bg-print-cyan", badge: "text-[#006d9e]", borderHover: "hover:border-print-cyan/50" },
   yellow: {
     bar: "bg-print-yellow",
     badge: "text-ink",
@@ -21,7 +21,7 @@ const ACCENT_MAP = {
   },
   green: {
     bar: "bg-print-green",
-    badge: "text-print-green",
+    badge: "text-[#136d4e]",
     borderHover: "hover:border-print-green/50",
   },
 };
@@ -87,7 +87,7 @@ export function ServicesSection() {
                       <Link
                         href={`/services#${group.id}`}
                         aria-label={`Explore ${group.title}`}
-                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-pure text-ink transition-colors group-hover:bg-ink group-hover:text-pure"
+                        className="inline-flex h-11 w-11 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border border-border bg-pure text-ink transition-colors group-hover:bg-ink group-hover:text-pure"
                       >
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </Link>
@@ -120,7 +120,7 @@ export function ServicesSection() {
                         <li key={svc.id}>
                           <Link
                             href={`/services/${svc.id}`}
-                            className="inline-flex items-center rounded-full border border-border bg-pure px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-pure"
+                            className="inline-flex min-h-11 sm:min-h-8 items-center rounded-full border border-border bg-pure px-4 sm:px-3.5 py-2 sm:py-1.5 text-xs font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-pure"
                           >
                             {svc.name}
                           </Link>

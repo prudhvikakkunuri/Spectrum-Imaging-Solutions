@@ -132,7 +132,7 @@ export function HeroSection() {
               </span>
             </div>
 
-            <h1 className="hero-stagger font-display text-[clamp(2.4rem,11vw,5.45rem)] sm:text-[clamp(2.85rem,6.3vw,5.45rem)] font-extrabold tracking-[-0.035em] leading-[0.94] text-ink">
+            <h1 className="hero-stagger font-display text-[clamp(2.25rem,10.5vw,4.2rem)] sm:text-[clamp(2.85rem,6vw,4.6rem)] lg:text-[clamp(2.5rem,4.3vw,4.2rem)] lg:whitespace-nowrap font-extrabold tracking-[-0.02em] leading-[0.95] text-ink">
               <MisregisteredHeadline block>
                 {BUSINESS_INFO.hero.headlineLines[0]}
               </MisregisteredHeadline>
@@ -216,7 +216,7 @@ export function HeroSection() {
                       setOverride3D(true);
                     }
                   }}
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-paper/90 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase text-ink-secondary transition-colors hover:border-ink hover:text-ink cursor-pointer"
+                  className="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-full border border-border bg-paper/90 px-4 py-2 sm:py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase text-ink-secondary transition-colors hover:border-ink hover:text-ink cursor-pointer"
                 >
                   {show3DCanvas ? (
                     <>

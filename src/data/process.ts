@@ -21,7 +21,7 @@ export const PRODUCTION_PROCESS: ProcessStep[] = [
     subtitle: "Artwork preparation for production.",
     description:
       "Rigorous preflight inspection, CMYK colour management, bleed & trim calibration, imposition, and press-proof verification.",
-    accent: "#E34234",
+    accent: "#C93326",
   },
   {
     step: "03",
@@ -37,6 +37,6 @@ export const PRODUCTION_PROCESS: ProcessStep[] = [
     subtitle: "Binding, finishing and final presentation.",
     description:
       "Precision guillotining, creasing, die-cutting, lamination, wire-o, saddle-stitch, or perfect binding ready for presentation.",
-    accent: "#26A77B",
+    accent: "#1B7E5C",
   },
 ];
