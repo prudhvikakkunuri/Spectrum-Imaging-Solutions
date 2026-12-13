@@ -2,9 +2,10 @@
 
 import React, { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Eye } from "lucide-react";
 import type { PortfolioItem } from "@/data/portfolio";
+import { RegistrationMark } from "@/components/ui/RegistrationMark";
 import { cn } from "@/lib/utils";
 
 const MASONRY_ROW_UNIT_PX = 8;
@@ -27,6 +28,7 @@ export function PortfolioCard({
 }: PortfolioCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [rowSpan, setRowSpan] = useState<number | undefined>(undefined);
+  const shouldReduceMotion = useReducedMotion();
   const isLargeFormat = item.category === "large-format";
 
   useLayoutEffect(() => {
@@ -57,7 +59,7 @@ export function PortfolioCard({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.26, ease: "easeOut" }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.26, ease: "easeOut" }}
       style={enableMasonry && rowSpan ? { gridRowEnd: `span ${rowSpan}` } : undefined}
       className={cn(
         enableMasonry ? "md:pb-6" : isTeaser ? "h-full" : "",
@@ -96,7 +98,7 @@ export function PortfolioCard({
             {/* Category overlay badge revealed on image hover/focus-within (subtle on touchscreens) */}
             <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-start">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-pure/20 bg-ink/85 px-3 py-1 font-sans text-[10px] sm:text-[11px] font-semibold tracking-[0.1em] uppercase text-pure backdrop-blur-sm shadow-sm transition-all duration-300 opacity-0 -translate-y-1 max-md:opacity-95 max-md:translate-y-0 [@media(hover:none)]:opacity-95 [@media(hover:none)]:translate-y-0 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0">
-                <span className="h-1.5 w-1.5 rounded-full bg-cmyk-cyan shrink-0" aria-hidden="true" />
+                <RegistrationMark className="h-3 w-3 text-cmyk-cyan" />
                 {item.categoryLabel}
               </span>
             </div>

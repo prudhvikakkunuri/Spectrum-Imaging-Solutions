@@ -132,7 +132,7 @@ export function HeroSection() {
               </span>
             </div>
 
-            <h1 className="hero-stagger font-display text-[clamp(2.4rem,11vw,5.45rem)] sm:text-[clamp(2.85rem,6.3vw,5.45rem)] font-extrabold tracking-[-0.035em] leading-[0.94] text-ink">
+            <h1 className="hero-stagger font-display text-[clamp(2.25rem,10.5vw,4.2rem)] sm:text-[clamp(2.85rem,6vw,4.6rem)] lg:text-[clamp(2.5rem,4.3vw,4.2rem)] lg:whitespace-nowrap font-extrabold tracking-[-0.02em] leading-[0.95] text-ink">
               <MisregisteredHeadline block>
                 {BUSINESS_INFO.hero.headlineLines[0]}
               </MisregisteredHeadline>

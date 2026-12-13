@@ -45,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         `${baseUrl}/assets/products/prod-print-production-v3.webp`,
         `${baseUrl}/assets/products/prod-creative-prepress-v2.webp`,
         `${baseUrl}/assets/products/prod-packaging-boxes-v3.webp`,
-        `${baseUrl}/assets/products/prod-visual-signage-v3.webp`,
+        `${baseUrl}/assets/products/prod-visual-signage-v4.webp`,
       ],
     },
     ...serviceRoutes,

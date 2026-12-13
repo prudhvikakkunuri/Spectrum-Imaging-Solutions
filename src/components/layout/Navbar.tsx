@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { NAV_LINKS, BUSINESS_INFO } from "@/data/business";
 import { SpectrumLogo } from "@/components/layout/SpectrumLogo";
@@ -14,6 +14,7 @@ export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -25,10 +26,10 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 w-full transition-all duration-300",
+        "sticky top-0 z-40 w-full transition-colors duration-300",
         scrolled
-          ? "bg-paper/95 backdrop-blur-md border-b border-border/80"
-          : "bg-pure/80 backdrop-blur-xs border-b border-transparent"
+          ? "bg-paper border-b border-border/90 shadow-xs"
+          : "bg-pure border-b border-transparent"
       )}
     >
       <div className="mx-auto flex h-16 sm:h-20 max-w-[1360px] items-center justify-between px-4 sm:px-5 md:px-10 lg:px-14">
@@ -56,8 +57,14 @@ export function Navbar() {
               >
                 {item.label}
                 {isActive ? (
-                  <span
+                  <motion.span
+                    layoutId="navbar-active-link"
                     aria-hidden="true"
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 420, damping: 34 }
+                    }
                     className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-cmyk-magenta"
                   />
                 ) : (
@@ -86,7 +93,7 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation-drawer"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full border border-border bg-pure text-ink cursor-pointer"
+          className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-full border border-border bg-pure text-ink cursor-pointer"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -100,7 +107,7 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.24, ease: "easeOut" }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.24, ease: "easeOut" }}
             className="overflow-hidden border-t border-border bg-paper lg:hidden"
           >
             <nav aria-label="Mobile Navigation" className="flex flex-col px-5 py-6 space-y-1">

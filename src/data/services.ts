@@ -267,7 +267,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     tagline: "Environmental presence, signage systems & precision finishing.",
     description:
       "Extend your brand identity from the desktop into flex banners, indoor/outdoor signage works, retail environments, and precision print finishing.",
-    image: "/assets/products/prod-visual-signage-v3.webp",
+    image: "/assets/products/prod-visual-signage-v4.webp",
     imageAlt:
       "Spectrum studio signage showcase featuring a roll-up exhibition standee, acrylic, ACP and foam board signs, and vinyl flex banner",
     services: [
