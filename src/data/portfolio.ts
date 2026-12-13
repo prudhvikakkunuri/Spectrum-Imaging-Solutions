@@ -75,7 +75,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     image: "/assets/portfolio/portfolio-books-v2.webp",
     imageAlt:
       "Hands flipping through full-bleed photography spreads inside a printed magazine",
-    aspectClass: "aspect-[4/3]",
+    aspectClass: "aspect-[3/4]",
   },
   {
     id: "demo-packaging-01",
@@ -94,7 +94,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     image: "/assets/portfolio/portfolio-packaging-v2.webp",
     imageAlt:
       "Open matte-white corrugated packaging box with natural kraft interior flaps",
-    aspectClass: "aspect-[4/3]",
+    aspectClass: "aspect-square",
   },
   {
     id: "demo-business-01",
@@ -113,7 +113,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     image: "/assets/portfolio/portfolio-business-v4.webp",
     imageAlt:
       "Spectrum full-colour CMYK geometric visiting cards alongside debossed cotton letterhead, envelopes, stitched notebook, and metallic foil swatch fan",
-    aspectClass: "aspect-[4/3]",
+    aspectClass: "aspect-[5/4]",
     featuredOnHome: true,
   },
   {
@@ -133,7 +133,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     image: "/assets/portfolio/portfolio-large-format-v3.webp",
     imageAlt:
       "Wide-format roll-to-roll commercial printer producing full-colour vinyl banners and flex graphics in the print workshop",
-    aspectClass: "aspect-[4/3]",
+    aspectClass: "aspect-[16/9]",
     featuredOnHome: true,
   },
   {

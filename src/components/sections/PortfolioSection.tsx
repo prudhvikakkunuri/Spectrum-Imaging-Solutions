@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { PortfolioGallery } from "@/components/portfolio/PortfolioGallery";
 import { Button } from "@/components/ui/button";
+import { RegistrationMark } from "@/components/ui/RegistrationMark";
 import { PORTFOLIO_ITEMS } from "@/data/portfolio";
 
 export function PortfolioSection() {
@@ -18,7 +19,7 @@ export function PortfolioSection() {
             id="selected-work-heading"
             kicker="Selected Work"
             headline="PRINT OBJECTS DESIGNED TO BE HELD."
-            description="A curated preview of Spectrum demonstration mockups—explore the full archive across brochures, books, packaging, stationery, wide-format banners, and signage."
+            description="A curated preview across brochures, books, packaging, stationery, wide-format banners, and signage."
           />
           <Button asChild variant="outline" className="w-full sm:w-auto md:self-auto shrink-0">
             <Link href="/portfolio">
@@ -29,6 +30,17 @@ export function PortfolioSection() {
         </div>
 
         <PortfolioGallery variant="teaser" />
+
+        <p className="flex items-start sm:items-center gap-2 text-xs text-ink-muted">
+          <RegistrationMark className="mt-0.5 sm:mt-0 h-3.5 w-3.5 shrink-0 text-cmyk-cyan" />
+          <span>
+            <strong className="font-semibold text-ink-secondary">
+              Studio Demonstration Archive:
+            </strong>{" "}
+            Original Spectrum demonstration mockups illustrating paper stocks, bindings, and
+            finishing capabilities.
+          </span>
+        </p>
       </div>
     </section>
   );
