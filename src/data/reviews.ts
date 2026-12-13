@@ -3,7 +3,6 @@ export interface GoogleReview {
   author: string;
   badge?: string;
   rating: number;
-  timeframe: string;
   quote: string;
 }
 
@@ -25,7 +24,6 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     author: "Nagender Singh",
     badge: "Google Local Guide",
     rating: 5,
-    timeframe: "7 months ago",
     quote:
       "One stop destination for all large format & offset printing and signage solutions",
   },
@@ -34,7 +32,6 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     author: "Anil Sarvaria",
     badge: "Google Local Guide",
     rating: 5,
-    timeframe: "7 years ago",
     quote: "Quick service and best price",
   },
   {
@@ -42,7 +39,6 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     author: "Rajarajeshwari Construction Co",
     badge: "Google Local Guide",
     rating: 5,
-    timeframe: "7 years ago",
     quote: "Quality service with in time deliveries....",
   },
 ];

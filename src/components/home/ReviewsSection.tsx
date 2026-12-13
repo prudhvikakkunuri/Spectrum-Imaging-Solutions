@@ -88,14 +88,11 @@ export function ReviewsSection() {
                 </blockquote>
               </div>
 
-              <div className="mt-6 sm:mt-8 pt-4 border-t border-border/80 flex flex-wrap items-center justify-between gap-2">
-                <div className="min-w-0">
-                  <p className="font-display text-sm font-bold text-ink truncate">{review.author}</p>
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-ink-muted">
-                    {review.badge ? `${review.badge} · ` : ""}Google Review
-                  </p>
-                </div>
-                <span className="text-xs text-ink-muted shrink-0">{review.timeframe}</span>
+              <div className="mt-6 sm:mt-8 pt-4 border-t border-border/80 min-w-0">
+                <p className="font-display text-sm font-bold text-ink truncate">{review.author}</p>
+                <p className="text-[11px] font-medium uppercase tracking-wider text-ink-muted">
+                  {review.badge ? `${review.badge} · ` : ""}Google Review
+                </p>
               </div>
             </article>
           ))}
