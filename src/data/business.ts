@@ -24,9 +24,11 @@ export const BUSINESS_INFO = {
     phone: "040 6610 6655",
     phoneHref: "tel:+914066106655",
     hours: "Monday–Saturday, 10:00 AM – 11:30 PM",
-    whatsappPlaceholder: "[VERIFY: Verified WhatsApp Number]",
-    emailPlaceholder: "[VERIFY: Verified Studio Email Address]",
-    // Only populate social links when real business account URLs are provided
+    // TODO: Populate with verified business WhatsApp number when supplied (e.g. "+91 ...")
+    whatsapp: null as string | null,
+    // TODO: Populate with verified studio email address when supplied
+    email: null as string | null,
+    // TODO: Only populate social links when real business account URLs are provided
     socials: [] as ReadonlyArray<{ label: string; href: string }>,
   },
   hero: {

@@ -28,35 +28,33 @@
     d="M103,202 L104,204 L106,202 L102,219 L102,229 L106,235 L105,251 L108,292 L109,279 L112,279 L117,289 L125,324 L131,341 L136,350 L146,361 L155,366 L182,373 L213,374 L230,368 L240,360 L254,357 L258,352 L264,349 L272,348 L279,339 L285,336 L296,334 L298,336 L307,337 L309,334 L313,333 L315,335 L315,348 L307,365 L299,373 L295,373 L291,380 L288,379 L288,382 L280,387 L274,387 L244,400 L222,402 L209,406 L191,405 L177,401 L159,399 L140,389 L137,390 L126,383 L113,370 L101,351 L99,342 L98,342 L97,342 L92,330 L88,313 L88,297 L86,295 L87,261 L96,218 L103,203 Z M97,305 L96,305 L95,305 L96,310 L97,306 Z M98,312 L97,318 L103,334 L98,313 Z M105,337 L104,341 L108,346 L105,338 Z"
   />
 
-  <!-- Spectrum Imaging wordmark matching sign typography & exact placement -->
+  <!-- Spectrum Imaging wordmark matching sign typography without horizontal glyph warping -->
   <text
-    x="41"
+    x="48"
     y="236"
-    textLength="888"
-    lengthAdjust="spacingAndGlyphs"
     fill="url(#specViolet)"
     stroke="#6E1B88"
     stroke-width="3"
     paint-order="stroke fill"
-    font-family="'Nunito', 'Varela Round', 'Quicksand', 'Plus Jakarta Sans', 'Arial Rounded MT Bold', system-ui, sans-serif"
+    letter-spacing="-1.5"
+    font-family="'Plus Jakarta Sans', 'Inter', 'Helvetica Neue', system-ui, sans-serif"
     font-size="94"
     font-weight="800"
   >Spectrum Imaging</text>
 
   <!-- THE DIGITAL PRE-PRESS HOUSE -->
   <text
-    x="170"
+    x="176"
     y="305"
-    textLength="576"
-    lengthAdjust="spacingAndGlyphs"
     fill="#171717"
+    letter-spacing="1.8"
     font-family="'Inter', 'Helvetica Neue', system-ui, sans-serif"
     font-size="30"
-    font-weight="800"
+    font-weight="700"
   >THE DIGITAL PRE-PRESS HOUSE</text>
 
   <!-- 4 CMYK Diamond Pips -->
-  <g transform="translate(772, 278)">
+  <g transform="translate(768, 278)">
     <rect x="0" y="0" width="26" height="26" rx="2" transform="rotate(45 13 13)" fill="#38BDF8"/>
     <rect x="43" y="0" width="26" height="26" rx="2" transform="rotate(45 56 13)" fill="#EC5AC4"/>
     <rect x="86" y="0" width="26" height="26" rx="2" transform="rotate(45 99 13)" fill="#FFC800"/>

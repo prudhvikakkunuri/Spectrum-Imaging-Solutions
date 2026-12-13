@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CmykCluster } from "@/components/ui/RegistrationMark";
 import { Button } from "@/components/ui/button";
 
 export function FinalCtaSection() {
@@ -9,14 +10,9 @@ export function FinalCtaSection() {
       aria-labelledby="final-cta-heading"
       className="relative overflow-hidden bg-paper py-16 sm:py-24 md:py-32 lg:py-40"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 paper-grain-overlay opacity-50"
-      />
-
       <div className="relative mx-auto max-w-[1360px] px-4 sm:px-5 md:px-10 lg:px-14 text-center space-y-6 sm:space-y-8">
-        <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-pure px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] sm:tracking-[0.2em] uppercase text-ink-muted">
-          <span className="h-2 w-2 rounded-full bg-print-green shrink-0" aria-hidden="true" />
+        <div className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-border bg-pure px-3.5 sm:px-4 py-1.5 eyebrow-label text-xs sm:text-sm">
+          <CmykCluster />
           <span>Ready When Your Artwork Is</span>
         </div>
 

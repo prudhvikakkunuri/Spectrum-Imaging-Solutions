@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  /* Paper & Ink Surfaces */
   --bg-paper: #f4f2ed;
   --bg-pure: #ffffff;
   --surface-muted: #eae7e0;
@@ -10,10 +11,20 @@
   --ink-secondary: #3d3c38;
   --ink-muted: #6e6c66;
 
+  /* CMYK Process Accents (used sparingly as registration rules, underlines & marks) */
+  --cmyk-cyan: #009fe3;
+  --cmyk-magenta: #d92b7f;
+  --cmyk-yellow: #f4b942;
+  --cmyk-key: #171717;
+
+  /* Brand & Category Semantic Accents */
   --accent-red: #e34234;
-  --accent-cyan: #2479c7;
+  --accent-cyan: #009fe3;
   --accent-yellow: #f4b942;
   --accent-green: #26a77b;
+
+  /* Subtle tactile paper-grain SVG pattern (zero extra network requests) */
+  --paper-grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.042'/%3E%3C/svg%3E");
 
   --shadow-paper-sm: 0 4px 16px -4px rgba(23, 23, 23, 0.06);
   --shadow-paper-lg: 0 24px 60px -15px rgba(23, 23, 23, 0.1);
@@ -29,6 +40,11 @@
   --color-ink-secondary: var(--ink-secondary);
   --color-ink-muted: var(--ink-muted);
 
+  --color-cmyk-cyan: var(--cmyk-cyan);
+  --color-cmyk-magenta: var(--cmyk-magenta);
+  --color-cmyk-yellow: var(--cmyk-yellow);
+  --color-cmyk-key: var(--cmyk-key);
+
   --color-print-red: var(--accent-red);
   --color-print-cyan: var(--accent-cyan);
   --color-print-yellow: var(--accent-yellow);
@@ -36,6 +52,7 @@
 
   --font-display: var(--font-jakarta), system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
 }
 
 html {
@@ -53,7 +70,7 @@ body {
 }
 
 ::selection {
-  background-color: var(--accent-red);
+  background-color: var(--cmyk-magenta);
   color: #ffffff;
 }
 
@@ -61,10 +78,34 @@ body {
   font-family: var(--font-display);
 }
 
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Shared editorial typography roles */
+.eyebrow-label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+}
+
+.section-headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  color: var(--ink-primary);
+}
+
+/* Subtle cotton-paper grain applied strictly to light sections, never dark blocks */
+section.bg-paper,
+main > div.bg-paper,
 .paper-grain-overlay {
-  background-image: url("/assets/textures/paper-grain-matte.webp");
+  background-image: var(--paper-grain-svg);
   background-repeat: repeat;
-  background-size: 320px 320px;
+  background-size: 180px 180px;
 }
 
 .editorial-shadow {
@@ -75,7 +116,7 @@ body {
   box-shadow: var(--shadow-paper-sm);
 }
 
-/* Registration hairline rule */
+/* Printer CMYK calibration rule */
 .cmyk-rule {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

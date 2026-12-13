@@ -2,11 +2,11 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { NAV_LINKS, BUSINESS_INFO } from "@/data/business";
+import { SpectrumLogo } from "@/components/layout/SpectrumLogo";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -37,14 +37,7 @@ export function Navbar() {
           className="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-print-cyan rounded-sm shrink-0"
           aria-label="Spectrum Imaging — The Digital Pre-Press House — Home"
         >
-          <Image
-            src="/assets/branding/spectrum-logo.svg"
-            alt="Spectrum Imaging — The Digital Pre-Press House"
-            width={145}
-            height={62}
-            priority
-            className="h-11 sm:h-14 w-auto"
-          />
+          <SpectrumLogo variant="dark" className="h-11 sm:h-14 w-auto" />
         </Link>
 
         {/* Desktop Nav */}
@@ -57,7 +50,7 @@ export function Navbar() {
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "relative whitespace-nowrap font-sans text-xs font-semibold tracking-[0.14em] uppercase transition-colors py-1",
+                  "group relative whitespace-nowrap font-sans text-xs font-semibold tracking-[0.14em] uppercase transition-colors py-1",
                   isActive ? "text-ink" : "text-ink-muted hover:text-ink"
                 )}
               >
@@ -65,9 +58,14 @@ export function Navbar() {
                 {isActive ? (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-print-red"
+                    className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-cmyk-magenta"
                   />
-                ) : null}
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 -bottom-0.5 h-0.5 scale-x-0 origin-left bg-cmyk-cyan transition-transform duration-200 group-hover:scale-x-100"
+                  />
+                )}
               </Link>
             );
           })}

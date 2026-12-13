@@ -7,6 +7,7 @@ import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
 import { SectionHeading } from "@/components/layout/SectionHeading";
+import { CmykCluster, RegistrationMark } from "@/components/ui/RegistrationMark";
 import { Button } from "@/components/ui/button";
 import { revealElementsOnScroll } from "@/lib/motion";
 
@@ -84,13 +85,11 @@ export function IntroSection() {
               </div>
 
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] sm:tracking-[0.16em] uppercase text-ink-muted px-1">
-                <span>PAPER &middot; COLOUR CALIBRATION &middot; FINISH</span>
-                <span className="inline-flex gap-1.5 shrink-0" aria-hidden="true">
-                  <span className="h-2 w-2 bg-print-cyan" />
-                  <span className="h-2 w-2 bg-print-red" />
-                  <span className="h-2 w-2 bg-print-yellow" />
-                  <span className="h-2 w-2 bg-ink" />
+                <span className="inline-flex items-center gap-2">
+                  <RegistrationMark className="h-3 w-3 text-ink-muted" />
+                  <span>PAPER &middot; COLOUR CALIBRATION &middot; FINISH</span>
                 </span>
+                <CmykCluster />
               </div>
             </div>
           </div>

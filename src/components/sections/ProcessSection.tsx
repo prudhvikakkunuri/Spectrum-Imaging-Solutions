@@ -1,19 +1,34 @@
 "use client";
 
 import React, { useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { ArrowUpRight } from "lucide-react";
 import { PRODUCTION_PROCESS } from "@/data/process";
 import { SectionHeading } from "@/components/layout/SectionHeading";
+import { Button } from "@/components/ui/button";
 import { prefersReducedMotion } from "@/lib/webgl";
 import { revealElementsOnScroll } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function ProcessSection() {
+interface ProcessSectionProps {
+  variant?: "teaser" | "full";
+  surface?: "paper" | "pure";
+  id?: string;
+}
+
+export function ProcessSection({
+  variant = "full",
+  surface = "paper",
+  id = "process-workflow",
+}: ProcessSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const isTeaser = variant === "teaser";
 
   useGSAP(
     () => {
@@ -46,17 +61,39 @@ export function ProcessSection() {
 
   return (
     <section
+      id={id}
       ref={sectionRef}
-      aria-labelledby="process-heading"
-      className="relative bg-paper py-14 sm:py-20 md:py-28 lg:py-36 border-b border-border/70 overflow-hidden"
+      aria-labelledby={`${id}-heading`}
+      className={cn(
+        "relative py-14 sm:py-20 md:py-28 lg:py-32 border-b border-border/70 overflow-hidden",
+        surface === "pure" ? "bg-pure" : "bg-paper"
+      )}
     >
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-5 md:px-10 lg:px-14 space-y-10 sm:space-y-16">
-        <SectionHeading
-          id="process-heading"
-          kicker="Production Workflow"
-          headline="FROM DIGITAL PIXELS TO PHYSICAL PERFECTION."
-          description="Four disciplined studio stages keep colour, typography, structural precision, and finishing aligned from first layout to final delivery."
-        />
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-5 md:px-10 lg:px-14 space-y-10 sm:space-y-14">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <SectionHeading
+            id={`${id}-heading`}
+            kicker={isTeaser ? "Production Workflow" : "How We Work"}
+            headline={
+              isTeaser
+                ? "FROM DIGITAL PIXELS TO PHYSICAL PERFECTION."
+                : "FOUR STAGES FROM PIXELS TO PRINT."
+            }
+            description={
+              isTeaser
+                ? "Four disciplined studio stages keep colour, structural precision, and finishing aligned from first layout to final delivery."
+                : "Every commission follows four verified studio checkpoints—moving cleanly from concept design and colour-calibrated pre-press to press execution and finishing."
+            }
+          />
+          {isTeaser ? (
+            <Button asChild variant="outline" className="w-full sm:w-auto shrink-0">
+              <Link href="/about#process-workflow">
+                Full Production Process{" "}
+                <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </Button>
+          ) : null}
+        </div>
 
         <div className="relative">
           {/* Desktop animated connecting spine */}
@@ -70,14 +107,17 @@ export function ProcessSection() {
             />
           </div>
 
-          <ol className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <ol className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {PRODUCTION_PROCESS.map((item) => (
               <li
                 key={item.step}
-                className="process-step-card relative flex flex-col justify-between rounded-xs border border-border bg-pure p-6 md:p-7 card-shadow"
+                className={cn(
+                  "process-step-card relative flex flex-col justify-between rounded-xs border border-border p-6 md:p-7 card-shadow min-w-0",
+                  surface === "pure" ? "bg-paper" : "bg-pure"
+                )}
               >
-                <div className="space-y-5">
-                  <div className="flex items-center justify-between">
+                <div className="space-y-4 sm:space-y-5">
+                  <div className="flex items-center justify-between gap-2">
                     <span
                       className="inline-flex h-10 w-10 items-center justify-center rounded-full font-display text-xs font-extrabold tracking-widest text-pure tabular-nums"
                       style={{ backgroundColor: item.accent }}
@@ -89,14 +129,16 @@ export function ProcessSection() {
                     </span>
                   </div>
 
-                  <div className="space-y-2">
-                    <h3 className="font-display text-2xl font-extrabold tracking-tight text-ink">
+                  <div className="space-y-1.5">
+                    <h3 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-ink">
                       {item.title}
                     </h3>
                     <p className="text-sm font-semibold text-ink-secondary">{item.subtitle}</p>
                   </div>
 
-                  <p className="text-sm leading-relaxed text-ink-muted">{item.description}</p>
+                  {!isTeaser ? (
+                    <p className="text-sm leading-relaxed text-ink-muted">{item.description}</p>
+                  ) : null}
                 </div>
 
                 <div

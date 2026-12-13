@@ -24,6 +24,7 @@ export interface PortfolioItem {
   image: string;
   imageAlt: string;
   aspectClass: string;
+  featuredOnHome?: boolean;
 }
 
 export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
@@ -55,6 +56,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     imageAlt:
       "Spectrum editorial brochure spread, folded menu leaflet, corporate stationery, open catalogue, and coordinated packaging pieces",
     aspectClass: "aspect-[4/3]",
+    featuredOnHome: true,
   },
   {
     id: "demo-books-01",
@@ -112,6 +114,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     imageAlt:
       "Spectrum full-colour CMYK geometric visiting cards alongside debossed cotton letterhead, envelopes, stitched notebook, and metallic foil swatch fan",
     aspectClass: "aspect-[4/3]",
+    featuredOnHome: true,
   },
   {
     id: "demo-large-format-01",
@@ -131,6 +134,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     imageAlt:
       "Wide-format roll-to-roll commercial printer producing full-colour vinyl banners and flex graphics in the print workshop",
     aspectClass: "aspect-[4/3]",
+    featuredOnHome: true,
   },
   {
     id: "demo-signage-01",

@@ -83,7 +83,7 @@ export function ReviewsSection() {
                   <Quote className="h-5 w-5 text-ink/20 shrink-0" aria-hidden="true" />
                 </div>
 
-                <blockquote className="font-display text-base sm:text-lg md:text-xl font-bold leading-snug tracking-tight text-ink break-words">
+                <blockquote className="font-serif italic text-lg sm:text-xl md:text-[1.35rem] font-medium leading-snug tracking-normal text-ink break-words">
                   &ldquo;{review.quote}&rdquo;
                 </blockquote>
               </div>

@@ -37,7 +37,7 @@ export default function PortfolioPage() {
 
       <section className="py-12 sm:py-16 md:py-24 border-b border-border">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-5 md:px-10 lg:px-14">
-          <PortfolioGallery />
+          <PortfolioGallery variant="full" />
         </div>
       </section>
 

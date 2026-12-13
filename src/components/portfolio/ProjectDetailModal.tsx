@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { RegistrationMark } from "@/components/ui/RegistrationMark";
 
 interface ProjectDetailModalProps {
   item: PortfolioItem | null;
@@ -52,10 +53,7 @@ export function ProjectDetailModal({ item, onOpenChange }: ProjectDetailModalPro
                 <ul className="space-y-1.5 text-sm text-ink-secondary">
                   {item.printSpecs.map((spec) => (
                     <li key={spec} className="flex items-start gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-print-cyan"
-                      />
+                      <RegistrationMark className="mt-0.5 h-3.5 w-3.5 text-cmyk-cyan" />
                       <span>{spec}</span>
                     </li>
                   ))}

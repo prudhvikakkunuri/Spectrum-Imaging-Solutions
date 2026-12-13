@@ -1,19 +1,19 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight, MapPin, Phone, Mail, Clock } from "lucide-react";
 import { BUSINESS_INFO, NAV_LINKS } from "@/data/business";
 import { ALL_TEN_SERVICES } from "@/data/services";
+import { SpectrumLogo } from "@/components/layout/SpectrumLogo";
 import { Button } from "@/components/ui/button";
 
 export function Footer() {
   return (
     <footer className="bg-ink text-paper border-t border-ink">
       <div className="cmyk-rule" aria-hidden="true">
-        <span className="bg-print-cyan" />
-        <span className="bg-print-red" />
-        <span className="bg-print-yellow" />
-        <span className="bg-print-green" />
+        <span className="bg-cmyk-cyan" />
+        <span className="bg-cmyk-magenta" />
+        <span className="bg-cmyk-yellow" />
+        <span className="bg-ink-secondary" />
       </div>
 
       <div className="mx-auto max-w-[1360px] px-4 sm:px-5 md:px-10 lg:px-14 py-12 sm:py-16 md:py-24">
@@ -21,13 +21,7 @@ export function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5 min-w-0">
             <Link href="/" className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-print-cyan rounded-sm">
-              <Image
-                src="/assets/branding/spectrum-logo-light.svg"
-                alt="Spectrum Imaging — The Digital Pre-Press House"
-                width={210}
-                height={90}
-                className="h-16 sm:h-20 w-auto"
-              />
+              <SpectrumLogo variant="light" className="h-16 sm:h-20 w-auto" />
             </Link>
 
             <p className="text-sm leading-relaxed text-paper/75 max-w-sm">
@@ -105,12 +99,18 @@ export function Footer() {
                   {BUSINESS_INFO.contact.phone}
                 </a>
               </li>
-              <li className="flex items-start gap-2.5 min-w-0">
-                <Mail className="h-4 w-4 shrink-0 mt-0.5 text-print-yellow" aria-hidden="true" />
-                <span className="text-xs text-paper/70 break-words min-w-0">
-                  {BUSINESS_INFO.contact.emailPlaceholder}
-                </span>
-              </li>
+              {/* TODO: Render verified studio email once set in src/data/business.ts */}
+              {BUSINESS_INFO.contact.email ? (
+                <li className="flex items-start gap-2.5 min-w-0">
+                  <Mail className="h-4 w-4 shrink-0 mt-0.5 text-print-yellow" aria-hidden="true" />
+                  <a
+                    href={`mailto:${BUSINESS_INFO.contact.email}`}
+                    className="text-xs text-paper/80 hover:text-print-yellow transition-colors break-words min-w-0"
+                  >
+                    {BUSINESS_INFO.contact.email}
+                  </a>
+                </li>
+              ) : null}
               <li className="flex items-start gap-2.5 min-w-0">
                 <Clock className="h-4 w-4 shrink-0 mt-0.5 text-print-green" aria-hidden="true" />
                 <span className="text-xs text-paper/85 break-words min-w-0">

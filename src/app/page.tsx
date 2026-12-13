@@ -3,9 +3,9 @@ import { buildPageMetadata, SITE_TITLE_DEFAULT, SITE_DESCRIPTION_DEFAULT } from 
 import { HeroSection } from "@/components/hero/HeroSection";
 import { IntroSection } from "@/components/home/IntroSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
-import { ProcessSection } from "@/components/home/ProcessSection";
-import { PortfolioPreviewSection } from "@/components/home/PortfolioPreviewSection";
-import { WhySpectrumSection } from "@/components/home/WhySpectrumSection";
+import { ProcessSection } from "@/components/sections/ProcessSection";
+import { PortfolioSection } from "@/components/sections/PortfolioSection";
+import { WhySpectrumSection } from "@/components/sections/WhySpectrumSection";
 import { ReviewsSection } from "@/components/home/ReviewsSection";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 
@@ -21,9 +21,9 @@ export default function HomePage() {
       <HeroSection />
       <IntroSection />
       <ServicesSection />
-      <ProcessSection />
-      <PortfolioPreviewSection />
-      <WhySpectrumSection />
+      <ProcessSection variant="teaser" surface="paper" />
+      <PortfolioSection />
+      <WhySpectrumSection variant="teaser" surface="paper" />
       <ReviewsSection />
       <FinalCtaSection />
     </>

@@ -5,6 +5,7 @@ import { GOOGLE_REVIEWS_SUMMARY } from "@/data/reviews";
 import { buildPageMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { QuoteForm } from "@/components/contact/QuoteForm";
+import { RegistrationMark } from "@/components/ui/RegistrationMark";
 import { Button } from "@/components/ui/button";
 
 export const metadata = buildPageMetadata({
@@ -79,7 +80,9 @@ export default function ContactPage() {
                 <li className="flex items-start gap-3 min-w-0">
                   <Phone className="h-4 w-4 shrink-0 mt-1 text-print-cyan" aria-hidden="true" />
                   <div className="min-w-0">
-                    <p className="font-semibold text-pure">Phone &amp; WhatsApp</p>
+                    <p className="font-semibold text-pure">
+                      {BUSINESS_INFO.contact.whatsapp ? "Phone & WhatsApp" : "Phone"}
+                    </p>
                     <p className="text-sm font-medium text-pure mt-0.5">
                       <a
                         href={BUSINESS_INFO.contact.phoneHref}
@@ -88,21 +91,32 @@ export default function ContactPage() {
                         {BUSINESS_INFO.contact.phone}
                       </a>
                     </p>
-                    <p className="text-xs text-paper/65 mt-0.5 break-words">
-                      {BUSINESS_INFO.contact.whatsappPlaceholder}
-                    </p>
+                    {/* TODO: Render verified WhatsApp number once set in src/data/business.ts */}
+                    {BUSINESS_INFO.contact.whatsapp ? (
+                      <p className="text-xs text-paper/80 mt-0.5 break-words">
+                        WhatsApp: {BUSINESS_INFO.contact.whatsapp}
+                      </p>
+                    ) : null}
                   </div>
                 </li>
 
-                <li className="flex items-start gap-3 min-w-0">
-                  <Mail className="h-4 w-4 shrink-0 mt-1 text-print-yellow" aria-hidden="true" />
-                  <div className="min-w-0">
-                    <p className="font-semibold text-pure">Email</p>
-                    <p className="text-xs text-paper/65 mt-0.5 break-words">
-                      {BUSINESS_INFO.contact.emailPlaceholder}
-                    </p>
-                  </div>
-                </li>
+                {/* TODO: Render verified studio email once set in src/data/business.ts */}
+                {BUSINESS_INFO.contact.email ? (
+                  <li className="flex items-start gap-3 min-w-0">
+                    <Mail className="h-4 w-4 shrink-0 mt-1 text-print-yellow" aria-hidden="true" />
+                    <div className="min-w-0">
+                      <p className="font-semibold text-pure">Email</p>
+                      <p className="text-xs text-paper/80 mt-0.5 break-words">
+                        <a
+                          href={`mailto:${BUSINESS_INFO.contact.email}`}
+                          className="hover:text-print-yellow transition-colors"
+                        >
+                          {BUSINESS_INFO.contact.email}
+                        </a>
+                      </p>
+                    </div>
+                  </li>
+                ) : null}
 
                 <li className="flex items-start gap-3 min-w-0">
                   <Clock className="h-4 w-4 shrink-0 mt-1 text-print-green" aria-hidden="true" />
@@ -140,10 +154,19 @@ export default function ContactPage() {
                 Serving Narayanguda, YMCA, Himayathnagar, Abids, Koti, Kacheguda, Musheerabad,
                 Basheerbagh, Chikkadpally, Secunderabad, and Hyderabad.
               </p>
-              <ul className="space-y-1.5 text-xs text-ink-secondary leading-relaxed">
-                <li>&bull; Export artwork as press-ready PDF with 3 mm bleed where possible.</li>
-                <li>&bull; Use CMYK colour mode or Pantone spot notes for accurate ink matching.</li>
-                <li>&bull; Need layout or pre-press setup? Our studio handles artwork preparation.</li>
+              <ul className="space-y-2 text-xs text-ink-secondary leading-relaxed">
+                <li className="flex items-start gap-2">
+                  <RegistrationMark className="mt-0.5 h-3.5 w-3.5 text-cmyk-cyan" />
+                  <span>Export artwork as press-ready PDF with 3 mm bleed where possible.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <RegistrationMark className="mt-0.5 h-3.5 w-3.5 text-cmyk-magenta" />
+                  <span>Use CMYK colour mode or Pantone spot notes for accurate ink matching.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <RegistrationMark className="mt-0.5 h-3.5 w-3.5 text-cmyk-yellow" />
+                  <span>Need layout or pre-press setup? Our studio handles artwork preparation.</span>
+                </li>
               </ul>
             </div>
           </aside>
