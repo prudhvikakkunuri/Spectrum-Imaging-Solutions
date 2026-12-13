@@ -1,0 +1,288 @@
+"use client";
+
+import React, { useRef } from "react";
+import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { ArrowUpRight } from "lucide-react";
+import { PRODUCTION_PROCESS } from "@/data/process";
+import { SectionHeading } from "@/components/layout/SectionHeading";
+import { RegistrationMark } from "@/components/ui/RegistrationMark";
+import { Button } from "@/components/ui/button";
+import { prefersReducedMotion } from "@/lib/webgl";
+import { revealElementsOnScroll } from "@/lib/motion";
+import { cn } from "@/lib/utils";
+
+gsap.registerPlugin(ScrollTrigger);
+
+interface ProcessSectionProps {
+  variant?: "teaser" | "full";
+  surface?: "paper" | "pure";
+  id?: string;
+}
+
+export function ProcessSection({
+  variant = "full",
+  surface = "paper",
+  id = "process-workflow",
+}: ProcessSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const diagramRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLOListElement>(null);
+  const isTeaser = variant === "teaser";
+
+  useGSAP(
+    () => {
+      if (prefersReducedMotion() || !sectionRef.current || !diagramRef.current || !listRef.current) {
+        return;
+      }
+
+      revealElementsOnScroll(".process-step-card", sectionRef.current, {
+        y: 20,
+        staggerDelay: 0.08,
+      });
+
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 1024px)", () => {
+        const badges = gsap.utils.toArray<HTMLElement>(".process-badge", listRef.current);
+        const hLines = gsap.utils.toArray<HTMLElement>(".process-line-h", listRef.current);
+        const dotH = diagramRef.current?.querySelector<HTMLElement>(".process-travel-dot-h");
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: listRef.current,
+            start: "top 82%",
+            end: "top 38%",
+            scrub: 0.45,
+          },
+        });
+
+        badges.forEach((badge, idx) => {
+          const at = idx * 0.28;
+          tl.fromTo(
+            badge,
+            { scale: 0.74, opacity: 0.45 },
+            { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(1.7)" },
+            at
+          );
+
+          const line = hLines[idx];
+          if (line) {
+            tl.fromTo(
+              line,
+              { scaleX: 0 },
+              { scaleX: 1, duration: 0.26, ease: "none" },
+              at + 0.08
+            );
+          }
+        });
+
+        if (dotH) {
+          tl.fromTo(
+            dotH,
+            { xPercent: 0 },
+            { xPercent: 100, duration: 1.04, ease: "none" },
+            0.04
+          );
+        }
+      });
+
+      mm.add("(max-width: 1023px)", () => {
+        const badges = gsap.utils.toArray<HTMLElement>(".process-badge", listRef.current);
+        const vLines = gsap.utils.toArray<HTMLElement>(".process-line-v", listRef.current);
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: listRef.current,
+            start: "top 82%",
+            end: "bottom 65%",
+            scrub: 0.45,
+          },
+        });
+
+        badges.forEach((badge, idx) => {
+          const at = idx * 0.3;
+          tl.fromTo(
+            badge,
+            { scale: 0.76, opacity: 0.45 },
+            { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(1.6)" },
+            at
+          );
+
+          const line = vLines[idx];
+          if (line) {
+            tl.fromTo(
+              line,
+              { scaleY: 0 },
+              { scaleY: 1, duration: 0.28, ease: "none" },
+              at + 0.08
+            );
+          }
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
+
+  const ringSurface = surface === "pure" ? "ring-pure" : "ring-paper";
+  const cardSurface = surface === "pure" ? "bg-paper" : "bg-pure";
+
+  return (
+    <section
+      id={id}
+      ref={sectionRef}
+      aria-labelledby={`${id}-heading`}
+      className={cn(
+        "relative py-14 sm:py-20 md:py-28 lg:py-32 border-b border-border/70 overflow-hidden",
+        surface === "pure" ? "bg-pure" : "bg-paper"
+      )}
+    >
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-5 md:px-10 lg:px-14 space-y-10 sm:space-y-14">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <SectionHeading
+            id={`${id}-heading`}
+            kicker={isTeaser ? "Production Workflow" : "How We Work"}
+            headline={
+              isTeaser
+                ? "FROM DIGITAL PIXELS TO PHYSICAL PERFECTION."
+                : "FOUR STAGES FROM PIXELS TO PRINT."
+            }
+            description={
+              isTeaser
+                ? "Four disciplined studio stages keep colour, structural precision, and finishing aligned from first layout to final delivery."
+                : "Every commission follows four verified studio checkpoints—moving cleanly from concept design and colour-calibrated pre-press to press execution and finishing."
+            }
+          />
+          {isTeaser ? (
+            <Button asChild variant="outline" className="w-full sm:w-auto shrink-0">
+              <Link href="/about#process-workflow">
+                Full Production Process{" "}
+                <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </Button>
+          ) : null}
+        </div>
+
+        <div ref={diagramRef} className="relative">
+          {/* Desktop traveling registration dot gliding behind stage badges */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:block pointer-events-none absolute top-[22px] left-[22px] w-[calc(75%+1.3125rem)] h-4 -translate-y-1/2 z-10"
+          >
+            <div className="process-travel-dot-h relative w-full h-full will-change-transform">
+              <span className="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 h-2.5 w-2.5 rounded-full bg-pure border-2 border-ink shadow-xs" />
+            </div>
+          </div>
+
+          <ol
+            ref={listRef}
+            className="relative flex flex-col gap-6 lg:grid lg:grid-cols-4 lg:gap-7"
+          >
+            {PRODUCTION_PROCESS.map((item, idx) => {
+            const nextItem = PRODUCTION_PROCESS[idx + 1];
+            const isLast = !nextItem;
+
+            return (
+              <li
+                key={item.step}
+                className="relative flex flex-col lg:block pl-14 sm:pl-16 lg:pl-0 min-w-0"
+              >
+                {/* Mobile vertical spine segment connecting stage i to stage i+1 */}
+                {!isLast ? (
+                  <div
+                    aria-hidden="true"
+                    className="lg:hidden pointer-events-none absolute left-[21px] top-[42px] -bottom-[66px] w-[2px] z-0 bg-border overflow-hidden"
+                  >
+                    <span
+                      className="process-line-v block w-full h-full origin-top will-change-transform"
+                      style={{
+                        background: `linear-gradient(180deg, ${item.accent}, ${nextItem.accent})`,
+                      }}
+                    />
+                  </div>
+                ) : null}
+
+                {/* Stage node & desktop horizontal connector */}
+                <div className="lg:relative lg:flex lg:items-center lg:mb-6">
+                  <span
+                    className={cn(
+                      "process-badge absolute left-0 top-5 lg:static z-20 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-display text-xs font-extrabold tracking-widest text-pure tabular-nums ring-4 will-change-transform",
+                      ringSurface
+                    )}
+                    style={{ backgroundColor: item.accent }}
+                  >
+                    {item.step}
+                  </span>
+
+                  {!isLast ? (
+                    <div
+                      aria-hidden="true"
+                      className="hidden lg:block pointer-events-none absolute left-11 right-[-1.75rem] top-1/2 -translate-y-1/2 h-[2px] z-0 bg-border overflow-hidden"
+                    >
+                      <span
+                        className="process-line-h block h-full w-full origin-left will-change-transform"
+                        style={{
+                          background: `linear-gradient(90deg, ${item.accent}, ${nextItem.accent})`,
+                        }}
+                      />
+                    </div>
+                  ) : (
+                    <div
+                      aria-hidden="true"
+                      className="hidden lg:flex items-center gap-2 flex-1 pl-3 text-ink-muted/60"
+                    >
+                      <span className="h-[1px] flex-1 border-t border-dashed border-border" />
+                      <RegistrationMark className="h-3.5 w-3.5 text-ink-muted" />
+                    </div>
+                  )}
+                </div>
+
+                {/* Stage content card */}
+                <div
+                  className={cn(
+                    "process-step-card relative flex flex-col justify-between rounded-xs border border-border p-5 sm:p-6 md:p-7 card-shadow min-w-0 lg:min-h-[210px]",
+                    !isTeaser && "lg:min-h-[268px]",
+                    cardSurface
+                  )}
+                >
+                  <div className="space-y-3.5 sm:space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-ink-muted">
+                        STAGE {item.step}
+                      </span>
+                      <span aria-hidden="true" style={{ color: item.accent }}>
+                        <RegistrationMark className="h-3.5 w-3.5 opacity-85" />
+                      </span>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <h3 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-ink">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm font-semibold text-ink-secondary">{item.subtitle}</p>
+                    </div>
+
+                    {!isTeaser ? (
+                      <p className="text-sm leading-relaxed text-ink-muted">{item.description}</p>
+                    ) : null}
+                  </div>
+
+                  <div
+                    aria-hidden="true"
+                    className="mt-6 h-0.5 w-12"
+                    style={{ backgroundColor: item.accent }}
+                  />
+                </div>
+              </li>
+            );
+          })}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}

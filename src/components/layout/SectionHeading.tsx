@@ -1,4 +1,6 @@
 import React from "react";
+import { CmykCluster } from "@/components/ui/RegistrationMark";
+import { MisregisteredHeadline } from "@/components/ui/MisregisteredHeadline";
 import { cn } from "@/lib/utils";
 
 interface SectionHeadingProps {
@@ -23,7 +25,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "space-y-4",
+        "space-y-3.5 sm:space-y-4",
         align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-4xl",
         className
       )}
@@ -31,16 +33,11 @@ export function SectionHeading({
       {kicker ? (
         <div
           className={cn(
-            "inline-flex items-center gap-2.5 font-sans text-xs font-semibold tracking-[0.2em] uppercase text-ink-muted",
+            "inline-flex items-center gap-2.5 eyebrow-label text-xs sm:text-sm",
             align === "center" && "justify-center"
           )}
         >
-          <span className="inline-flex gap-1" aria-hidden="true">
-            <span className="h-1.5 w-1.5 rounded-full bg-print-cyan" />
-            <span className="h-1.5 w-1.5 rounded-full bg-print-red" />
-            <span className="h-1.5 w-1.5 rounded-full bg-print-yellow" />
-            <span className="h-1.5 w-1.5 rounded-full bg-print-green" />
-          </span>
+          <CmykCluster />
           <span>{kicker}</span>
         </div>
       ) : null}
@@ -48,11 +45,11 @@ export function SectionHeading({
       <h2
         id={id}
         className={cn(
-          "font-display text-[1.75rem] sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-[-0.03em] leading-[1.04] text-ink break-words",
+          "section-headline text-[1.75rem] sm:text-4xl md:text-5xl lg:text-6xl break-words",
           headlineClassName
         )}
       >
-        {headline}
+        <MisregisteredHeadline block>{headline}</MisregisteredHeadline>
       </h2>
 
       {description ? (

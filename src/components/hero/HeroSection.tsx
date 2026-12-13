@@ -8,6 +8,8 @@ import { useGSAP } from "@gsap/react";
 import { ArrowRight, Box, Image as ImageIcon } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
 import { Button } from "@/components/ui/button";
+import { CmykCluster } from "@/components/ui/RegistrationMark";
+import { MisregisteredHeadline } from "@/components/ui/MisregisteredHeadline";
 import { HeroFallbackVisual } from "@/components/hero/HeroFallbackVisual";
 import { HeroCanvasLoader } from "@/components/hero/HeroCanvasLoader";
 import { isWebGLAvailable, prefersReducedMotion } from "@/lib/webgl";
@@ -124,21 +126,22 @@ export function HeroSection() {
           {/* Editorial Copy Column */}
           <div className="lg:col-span-5 z-10 space-y-5 sm:space-y-7 min-w-0">
             <div className="hero-stagger inline-flex max-w-full items-center gap-2.5 sm:gap-3 rounded-2xl sm:rounded-full border border-border bg-paper px-3 sm:px-3.5 py-1.5">
-              <span className="inline-flex items-center gap-1 shrink-0" aria-hidden="true">
-                <span className="h-2 w-2 rounded-full bg-print-cyan" />
-                <span className="h-2 w-2 rounded-full bg-print-red" />
-                <span className="h-2 w-2 rounded-full bg-print-yellow" />
-                <span className="h-2 w-2 rounded-full bg-print-green" />
-              </span>
-              <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.12em] sm:tracking-[0.18em] uppercase text-ink-secondary leading-snug">
+              <CmykCluster />
+              <span className="eyebrow-label text-[11px] sm:text-xs leading-snug">
                 {BUSINESS_INFO.location.displayShort} &middot; {BUSINESS_INFO.concept}
               </span>
             </div>
 
             <h1 className="hero-stagger font-display text-[clamp(2.4rem,11vw,5.45rem)] sm:text-[clamp(2.85rem,6.3vw,5.45rem)] font-extrabold tracking-[-0.035em] leading-[0.94] text-ink">
-              <span className="block">{BUSINESS_INFO.hero.headlineLines[0]}</span>
-              <span className="block text-print-red">{BUSINESS_INFO.hero.headlineLines[1]}</span>
-              <span className="block">{BUSINESS_INFO.hero.headlineLines[2]}</span>
+              <MisregisteredHeadline block>
+                {BUSINESS_INFO.hero.headlineLines[0]}
+              </MisregisteredHeadline>
+              <MisregisteredHeadline block className="text-print-red">
+                {BUSINESS_INFO.hero.headlineLines[1]}
+              </MisregisteredHeadline>
+              <MisregisteredHeadline block>
+                {BUSINESS_INFO.hero.headlineLines[2]}
+              </MisregisteredHeadline>
             </h1>
 
             <p className="hero-stagger text-sm sm:text-base md:text-lg leading-relaxed text-ink-secondary max-w-[44ch]">
