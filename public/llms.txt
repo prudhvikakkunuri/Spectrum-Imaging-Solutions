@@ -1,0 +1,32 @@
+# Spectrum Imaging Solutions (The Digital Pre-Press House)
+
+> A complete printing and visual communication partner in Narayanguda (near YMCA), Hyderabad, Telangana, India — delivering offset printing, digital printing, brand printing, flex & banner printing, indoor & outdoor signage works, packaging, brochures, books, pre-press, and finishing.
+
+## Verified Business Details
+- **Name**: Spectrum Imaging Solutions (Spectrum Imaging — The Digital Pre-Press House)
+- **Address**: Spectrum House, 3-5-170/A/6, Narayanguda Road, Narayanguda, Hyderabad, Telangana 500029
+- **Phone**: 040 6610 6655
+- **Hours**: Monday–Saturday, 10:00 AM – 11:30 PM
+- **Tagline**: WE MAKE PRINT COME ALIVE.
+- **Google Maps Rating**: 4.8 / 5.0 (17 reviews)
+- **Service Areas**: Hyderabad, Secunderabad, Narayanguda, YMCA, Himayathnagar, Abids, Koti, Kacheguda, Musheerabad, Basheerbagh, Chikkadpally, King Koti, Nampally, Telangana
+
+## Primary Pages
+- `/` — Home (Overview, Services, Production Process, Selected Work, Verified Google Reviews)
+- `/about` — About Spectrum Imaging Solutions & Spectrum House Location
+- `/services` — All Printing, Pre-Press, Packaging & Visual Signage Services
+- `/portfolio` — Demonstration Print & Packaging Mockups across 6 Categories
+- `/contact` — Print Quote Request Form & Studio Contact Information
+
+## Dedicated Service Landing Pages (Hyderabad)
+- `/services/offset-printing` — Offset Printing in Hyderabad
+- `/services/digital-printing` — Digital Printing in Hyderabad
+- `/services/large-format-printing` — Large-Format Printing in Hyderabad
+- `/services/graphic-design` — Print Graphic Design in Hyderabad
+- `/services/pre-press` — Digital Pre-Press Services in Hyderabad
+- `/services/brochures-catalogues` — Brochure & Catalogue Printing in Hyderabad
+- `/services/books-magazines` — Book & Magazine Printing in Hyderabad
+- `/services/packaging-box-printing` — Packaging & Custom Box Printing in Hyderabad
+- `/services/flex-banner-printing` — Flex & Banner Printing in Hyderabad
+- `/services/indoor-outdoor-signage` — Indoor & Outdoor Signage Works in Hyderabad
+- `/services/finishing-binding` — Print Finishing & Binding in Hyderabad
