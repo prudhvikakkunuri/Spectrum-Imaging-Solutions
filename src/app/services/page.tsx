@@ -66,8 +66,9 @@ export default function ServicesPage() {
 
       {/* Four Service Groups */}
       <div className="divide-y divide-border">
-        {SERVICE_GROUPS.map((group, idx) => {
-          const isPaperBg = idx % 2 === 0;
+        {SERVICE_GROUPS.map((group, groupIdx) => {
+          const isPaperBg = groupIdx % 2 === 0;
+          const isReversed = groupIdx % 2 === 1;
           const isSingleService = group.services.length === 1;
 
           return (
@@ -82,7 +83,12 @@ export default function ServicesPage() {
               <div className="mx-auto max-w-[1360px] px-4 sm:px-5 md:px-10 lg:px-14 space-y-10 sm:space-y-12">
                 {/* Group Overview Header */}
                 <div className="grid grid-cols-1 gap-8 lg:gap-12 lg:grid-cols-12 lg:items-center">
-                  <div className="lg:col-span-6 space-y-4 min-w-0">
+                  <div
+                    className={cn(
+                      "lg:col-span-6 space-y-4 min-w-0",
+                      isReversed ? "lg:order-2" : "lg:order-1"
+                    )}
+                  >
                     <Badge variant={group.accentColor === "yellow" ? "verify" : group.accentColor}>
                       GROUP {group.code}
                     </Badge>
@@ -95,7 +101,12 @@ export default function ServicesPage() {
                     </p>
                   </div>
 
-                  <div className="lg:col-span-6 min-w-0">
+                  <div
+                    className={cn(
+                      "lg:col-span-6 min-w-0",
+                      isReversed ? "lg:order-1" : "lg:order-2"
+                    )}
+                  >
                     <div
                       className={cn(
                         "relative aspect-[16/10] overflow-hidden rounded-xs border border-border card-shadow",
@@ -107,6 +118,7 @@ export default function ServicesPage() {
                         alt={group.imageAlt}
                         width={1200}
                         height={750}
+                        loading="eager"
                         sizes="(min-width: 1024px) 46vw, 100vw"
                         className="h-full w-full object-cover"
                       />

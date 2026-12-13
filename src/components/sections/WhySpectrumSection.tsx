@@ -114,6 +114,7 @@ export function WhySpectrumSection({
                   alt="Spectrum Imaging — The Digital Pre-Press House architectural signage at Spectrum House, Narayanguda Road, Hyderabad"
                   width={1200}
                   height={780}
+                  loading="eager"
                   sizes="(min-width: 1024px) 36vw, 100vw"
                   className="h-full w-full object-cover"
                 />

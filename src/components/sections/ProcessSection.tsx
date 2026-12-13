@@ -170,7 +170,7 @@ export function ProcessSection({
           {isTeaser ? (
             <Button asChild variant="outline" className="w-full sm:w-auto shrink-0">
               <Link href="/about#process-workflow">
-                Full Production Process{" "}
+                Learn how we work{" "}
                 <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
             </Button>

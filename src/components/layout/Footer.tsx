@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, MapPin, Phone, Mail, Clock } from "lucide-react";
 import { BUSINESS_INFO, NAV_LINKS } from "@/data/business";
-import { ALL_TEN_SERVICES } from "@/data/services";
+import { SERVICE_GROUPS } from "@/data/services";
 import { SpectrumLogo } from "@/components/layout/SpectrumLogo";
 import { Button } from "@/components/ui/button";
 
@@ -25,7 +25,8 @@ export function Footer() {
             </Link>
 
             <p className="text-sm leading-relaxed text-paper/75 max-w-sm">
-              {BUSINESS_INFO.positioning}
+              {BUSINESS_INFO.brandDescriptor} &mdash; offset, digital, large-format, packaging, and
+              signage studio in {BUSINESS_INFO.location.displayShort}.
             </p>
 
             <div className="pt-1">
@@ -59,19 +60,28 @@ export function Footer() {
           {/* Services Column */}
           <div className="lg:col-span-3 space-y-4 min-w-0">
             <h3 className="font-display text-xs font-bold tracking-[0.18em] uppercase text-paper/50">
-              Services
+              Disciplines
             </h3>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 text-sm">
-              {ALL_TEN_SERVICES.map((service) => (
-                <li key={service}>
+            <ul className="space-y-2.5 text-sm">
+              {SERVICE_GROUPS.map((group) => (
+                <li key={group.id}>
                   <Link
-                    href="/services"
-                    className="text-paper/75 transition-colors hover:text-pure"
+                    href={`/services#${group.id}`}
+                    className="text-paper/80 transition-colors hover:text-pure"
                   >
-                    {service}
+                    {group.code}. {group.title}
                   </Link>
                 </li>
               ))}
+              <li className="pt-1">
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-print-cyan transition-colors hover:text-pure"
+                >
+                  <span>All 10 Services</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </Link>
+              </li>
             </ul>
           </div>
 

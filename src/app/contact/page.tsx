@@ -1,4 +1,5 @@
 import React, { Suspense } from "react";
+import Image from "next/image";
 import { MapPin, Phone, Mail, Clock, ShieldCheck, ArrowUpRight } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
 import { GOOGLE_REVIEWS_SUMMARY } from "@/data/reviews";
@@ -129,7 +130,30 @@ export default function ContactPage() {
                 </li>
               </ul>
 
-              <div className="pt-2 border-t border-paper/15">
+              <div className="space-y-4 pt-2 border-t border-paper/15">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xs border border-paper/15 bg-ink">
+                  <Image
+                    src="/assets/branding/spectrum-house-signage.webp"
+                    alt="Spectrum Imaging — The Digital Pre-Press House storefront signage at Spectrum House, Narayanguda Road, Hyderabad"
+                    width={1200}
+                    height={780}
+                    loading="eager"
+                    sizes="(min-width: 1024px) 36vw, 100vw"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+
+                <div className="relative aspect-[16/10] h-48 sm:h-52 w-full overflow-hidden rounded-xs border border-paper/15 bg-ink">
+                  <iframe
+                    title="Google Map showing Spectrum Imaging Solutions at Spectrum House, Narayanguda, Hyderabad"
+                    src="https://www.google.com/maps?q=Spectrum+Imaging+Narayanguda+Hyderabad&output=embed"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="h-full w-full border-0"
+                    allowFullScreen
+                  />
+                </div>
+
                 <Button asChild variant="accent" size="sm" className="w-full sm:w-auto">
                   <a
                     href={GOOGLE_REVIEWS_SUMMARY.mapsSearchUrl}

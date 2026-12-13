@@ -98,7 +98,7 @@ export function ServicesSection() {
                     </h3>
 
                     <p className="text-sm md:text-base leading-relaxed text-ink-secondary">
-                      {group.description}
+                      {group.tagline}
                     </p>
                   </div>
 
