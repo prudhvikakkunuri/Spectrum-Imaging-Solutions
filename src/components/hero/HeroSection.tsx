@@ -9,6 +9,7 @@ import { ArrowRight, Box, Image as ImageIcon } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
 import { Button } from "@/components/ui/button";
 import { CmykCluster } from "@/components/ui/RegistrationMark";
+import { MisregisteredHeadline } from "@/components/ui/MisregisteredHeadline";
 import { HeroFallbackVisual } from "@/components/hero/HeroFallbackVisual";
 import { HeroCanvasLoader } from "@/components/hero/HeroCanvasLoader";
 import { isWebGLAvailable, prefersReducedMotion } from "@/lib/webgl";
@@ -132,9 +133,15 @@ export function HeroSection() {
             </div>
 
             <h1 className="hero-stagger font-display text-[clamp(2.4rem,11vw,5.45rem)] sm:text-[clamp(2.85rem,6.3vw,5.45rem)] font-extrabold tracking-[-0.035em] leading-[0.94] text-ink">
-              <span className="block">{BUSINESS_INFO.hero.headlineLines[0]}</span>
-              <span className="block text-print-red">{BUSINESS_INFO.hero.headlineLines[1]}</span>
-              <span className="block">{BUSINESS_INFO.hero.headlineLines[2]}</span>
+              <MisregisteredHeadline block>
+                {BUSINESS_INFO.hero.headlineLines[0]}
+              </MisregisteredHeadline>
+              <MisregisteredHeadline block className="text-print-red">
+                {BUSINESS_INFO.hero.headlineLines[1]}
+              </MisregisteredHeadline>
+              <MisregisteredHeadline block>
+                {BUSINESS_INFO.hero.headlineLines[2]}
+              </MisregisteredHeadline>
             </h1>
 
             <p className="hero-stagger text-sm sm:text-base md:text-lg leading-relaxed text-ink-secondary max-w-[44ch]">

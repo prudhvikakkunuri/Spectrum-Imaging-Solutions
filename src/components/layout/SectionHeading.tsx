@@ -1,5 +1,6 @@
 import React from "react";
 import { CmykCluster } from "@/components/ui/RegistrationMark";
+import { MisregisteredHeadline } from "@/components/ui/MisregisteredHeadline";
 import { cn } from "@/lib/utils";
 
 interface SectionHeadingProps {
@@ -48,7 +49,7 @@ export function SectionHeading({
           headlineClassName
         )}
       >
-        {headline}
+        <MisregisteredHeadline block>{headline}</MisregisteredHeadline>
       </h2>
 
       {description ? (

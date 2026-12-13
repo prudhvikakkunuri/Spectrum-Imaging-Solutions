@@ -59,6 +59,7 @@ html {
   background-color: var(--bg-paper);
   color: var(--ink-primary);
   scroll-behavior: auto;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
