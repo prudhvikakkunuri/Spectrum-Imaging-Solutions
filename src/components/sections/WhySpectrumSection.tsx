@@ -71,7 +71,7 @@ export function WhySpectrumSection({
                 <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                   <Image
                     src="/assets/machinery/studio-finishing-press-v3.webp"
-                    alt="Sunlit print finishing and bookbinding studio bench with paper guillotine, rotary creaser, wire-o catalogues, and bound books with CMYK spine bars"
+                    alt="Print specialists inspecting die-cut packaging cartons, open bound catalogues, CMYK proof sheets, and swatch decks at the finishing bench beside the commercial presses"
                     width={1200}
                     height={900}
                     loading="eager"

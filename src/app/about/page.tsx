@@ -94,7 +94,7 @@ export default function AboutPage() {
               <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                 <Image
                   src="/assets/machinery/studio-finishing-press-v3.webp"
-                  alt="Sunlit print finishing and bookbinding studio bench with paper guillotine, rotary creaser, wire-o catalogues, and bound books"
+                  alt="Print finishing and quality inspection bench with team checking bound catalogues, die-cut kraft packaging boxes, CMYK proof sheets, and swatch decks"
                   width={1200}
                   height={900}
                   loading="eager"
