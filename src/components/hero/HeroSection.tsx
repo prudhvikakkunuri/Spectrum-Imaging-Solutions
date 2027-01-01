@@ -21,13 +21,11 @@ gsap.registerPlugin(ScrollTrigger);
 interface HeroCapabilities {
   webglSupported: boolean;
   reducedMotion: boolean;
-  tabletOrDesktop: boolean;
 }
 
 const SERVER_CAPS: HeroCapabilities = {
   webglSupported: false,
   reducedMotion: false,
-  tabletOrDesktop: false,
 };
 
 let cachedClientCaps: HeroCapabilities | null = null;
@@ -37,7 +35,6 @@ function getClientCaps(): HeroCapabilities {
     cachedClientCaps = {
       webglSupported: isWebGLAvailable(),
       reducedMotion: prefersReducedMotion(),
-      tabletOrDesktop: window.innerWidth >= 768,
     };
   }
   return cachedClientCaps;
@@ -52,16 +49,13 @@ function subscribeCaps(callback: () => void) {
     cachedClientCaps = {
       webglSupported: isWebGLAvailable(),
       reducedMotion: prefersReducedMotion(),
-      tabletOrDesktop: window.innerWidth >= 768,
     };
     callback();
   };
   const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
   mq.addEventListener("change", onChange);
-  window.addEventListener("resize", onChange);
   return () => {
     mq.removeEventListener("change", onChange);
-    window.removeEventListener("resize", onChange);
   };
 }
 
@@ -75,7 +69,7 @@ export function HeroSection() {
   const [sceneFailed, setSceneFailed] = useState(false);
 
   const enable3D =
-    override3D ?? (caps.webglSupported && !caps.reducedMotion && caps.tabletOrDesktop);
+    override3D ?? (caps.webglSupported && !caps.reducedMotion);
 
   useGSAP(
     () => {
@@ -212,10 +206,11 @@ export function HeroSection() {
                 <HeroFallbackVisual />
               </div>
 
-              {/* Interactive 3D GLB Canvas Layer */}
+              {/* Interactive 3D canvas layer */}
               {show3DCanvas ? (
                 <div
-                  aria-label="Interactive 3D composition of floating Spectrum printed products"
+                  role="img"
+                  aria-label="Interactive 3D display of a Spectrum sign, roll-up banner, poster box, lookbooks, visiting cards and colour swatches"
                   className={cn(
                     "absolute inset-0 transition-opacity duration-700",
                     sceneReady ? "opacity-100" : "opacity-0"

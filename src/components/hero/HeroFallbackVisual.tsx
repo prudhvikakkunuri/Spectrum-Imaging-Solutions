@@ -11,7 +11,7 @@ export function HeroFallbackVisual({ className }: HeroFallbackVisualProps) {
     <div className={cn("relative w-full h-full flex items-center justify-center", className)}>
       <Image
         src="/assets/hero/hero-fallback.webp"
-        alt="Floating Spectrum Imaging Solutions printed products including an open Print Red packaging box, spiral-bound lookbook catalogue, hardcover edition, tri-fold brochures, leaflets, and business cards"
+        alt="Spectrum shop sign, roll-up banner, poster box, lookbooks, visiting cards and colour swatches"
         width={1600}
         height={1200}
         priority
