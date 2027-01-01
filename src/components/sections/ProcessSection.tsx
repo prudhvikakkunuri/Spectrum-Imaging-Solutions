@@ -278,15 +278,40 @@ export function ProcessSection({
                     </div>
 
                     {!isTeaser ? (
-                      <p className="text-sm leading-relaxed text-ink-muted">{item.description}</p>
+                      <div className="space-y-4">
+                        <p className="text-sm leading-relaxed text-ink-muted">{item.description}</p>
+                        <ul className="space-y-1.5 border-t border-border/70 pt-3">
+                          {item.deliverables.map((deliv) => (
+                            <li
+                              key={deliv}
+                              className="flex items-center gap-2 text-xs font-medium text-ink-secondary"
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="h-1.5 w-1.5 rounded-full shrink-0"
+                                style={{ backgroundColor: item.accent }}
+                              />
+                              <span>{deliv}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     ) : null}
                   </div>
 
-                  <div
-                    aria-hidden="true"
-                    className="mt-6 h-0.5 w-12"
-                    style={{ backgroundColor: item.accent }}
-                  />
+                  <div className="mt-6 space-y-2.5">
+                    {!isTeaser ? (
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                        Checkpoint:{" "}
+                        <span className="text-ink-secondary">{item.clientCheckpoint}</span>
+                      </p>
+                    ) : null}
+                    <div
+                      aria-hidden="true"
+                      className="h-0.5 w-12"
+                      style={{ backgroundColor: item.accent }}
+                    />
+                  </div>
                 </div>
               </li>
             );

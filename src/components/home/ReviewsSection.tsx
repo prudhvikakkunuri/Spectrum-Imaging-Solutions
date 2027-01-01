@@ -12,8 +12,13 @@ import { cn } from "@/lib/utils";
 
 const REVIEW_ACCENTS = ["bg-cmyk-cyan", "bg-cmyk-magenta", "bg-cmyk-yellow"] as const;
 
-export function ReviewsSection() {
+interface ReviewsSectionProps {
+  surface?: "paper" | "pure";
+}
+
+export function ReviewsSection({ surface = "pure" }: ReviewsSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const cardSurface = surface === "paper" ? "bg-pure" : "bg-paper";
 
   useGSAP(
     () => {
@@ -29,7 +34,10 @@ export function ReviewsSection() {
     <section
       ref={sectionRef}
       aria-labelledby="reviews-heading"
-      className="bg-pure py-14 sm:py-20 md:py-28 lg:py-32 border-b border-border/70"
+      className={cn(
+        "py-14 sm:py-20 md:py-28 lg:py-32 border-b border-border/70",
+        surface === "paper" ? "bg-paper" : "bg-pure"
+      )}
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-5 md:px-10 lg:px-14 space-y-10 sm:space-y-12">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -41,7 +49,12 @@ export function ReviewsSection() {
           />
 
           <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 shrink-0">
-            <div className="inline-flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-3 rounded-2xl sm:rounded-full border border-border bg-paper px-3.5 sm:px-4 py-2.5">
+            <div
+              className={cn(
+                "inline-flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-3 rounded-2xl sm:rounded-full border border-border px-3.5 sm:px-4 py-2.5",
+                cardSurface
+              )}
+            >
               <div className="flex items-center gap-0.5 text-print-yellow shrink-0" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="h-4 w-4 fill-current" />
@@ -72,7 +85,10 @@ export function ReviewsSection() {
           {GOOGLE_REVIEWS.map((review, idx) => (
             <article
               key={review.id}
-              className="review-card relative flex flex-col justify-between overflow-hidden rounded-xs border border-border bg-paper card-shadow min-w-0"
+              className={cn(
+                "review-card relative flex flex-col justify-between overflow-hidden rounded-xs border border-border card-shadow min-w-0",
+                cardSurface
+              )}
             >
               <div
                 aria-hidden="true"

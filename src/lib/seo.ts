@@ -146,11 +146,13 @@ export function buildBreadcrumbJsonLd(items: Array<{ name: string; path: string 
   };
 }
 
-export function buildFaqJsonLd() {
+export function buildFaqJsonLd(
+  items: ReadonlyArray<{ question: string; answer: string }> = VERIFIED_FAQS
+) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: VERIFIED_FAQS.map((faq) => ({
+    mainEntity: items.map((faq) => ({
       "@type": "Question",
       name: faq.question,
       acceptedAnswer: {

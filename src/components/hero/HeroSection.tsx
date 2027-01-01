@@ -5,8 +5,9 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowRight, Box, Image as ImageIcon } from "lucide-react";
+import { ArrowRight, Box, Image as ImageIcon, Phone, Star } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
+import { GOOGLE_REVIEWS_SUMMARY } from "@/data/reviews";
 import { Button } from "@/components/ui/button";
 import { CmykCluster } from "@/components/ui/RegistrationMark";
 import { MisregisteredHeadline } from "@/components/ui/MisregisteredHeadline";
@@ -160,6 +161,32 @@ export function HeroSection() {
                   {BUSINESS_INFO.hero.secondaryCta.label}
                 </Link>
               </Button>
+            </div>
+
+            <div className="hero-stagger flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-ink-secondary">
+              <a
+                href={GOOGLE_REVIEWS_SUMMARY.mapsSearchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold text-ink transition-colors hover:text-print-red"
+              >
+                <Star
+                  className="h-3.5 w-3.5 fill-print-yellow text-print-yellow shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="tabular-nums">{GOOGLE_REVIEWS_SUMMARY.ratingValue} / 5.0</span>
+                <span className="font-normal text-ink-muted">
+                  ({GOOGLE_REVIEWS_SUMMARY.reviewCount} Google reviews)
+                </span>
+              </a>
+
+              <a
+                href={BUSINESS_INFO.contact.phoneHref}
+                className="inline-flex items-center gap-1.5 font-semibold text-ink transition-colors hover:text-print-red"
+              >
+                <Phone className="h-3.5 w-3.5 text-print-red shrink-0" aria-hidden="true" />
+                <span>{BUSINESS_INFO.contact.phone}</span>
+              </a>
             </div>
 
             <div className="hero-stagger pt-3 sm:pt-4 border-t border-border/80">

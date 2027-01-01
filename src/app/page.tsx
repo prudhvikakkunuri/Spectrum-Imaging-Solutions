@@ -1,12 +1,14 @@
 import React from "react";
 import { buildPageMetadata, SITE_TITLE_DEFAULT, SITE_DESCRIPTION_DEFAULT } from "@/lib/seo";
 import { HeroSection } from "@/components/hero/HeroSection";
-import { IntroSection } from "@/components/home/IntroSection";
+import { SocialProofSection } from "@/components/home/SocialProofSection";
+import { ProblemSection } from "@/components/home/ProblemSection";
+import { SolutionValidationSection } from "@/components/home/SolutionValidationSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { PortfolioSection } from "@/components/sections/PortfolioSection";
-import { WhySpectrumSection } from "@/components/sections/WhySpectrumSection";
 import { ReviewsSection } from "@/components/home/ReviewsSection";
+import { FaqSection } from "@/components/home/FaqSection";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 
 export const metadata = buildPageMetadata({
@@ -19,12 +21,14 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <IntroSection />
+      <SocialProofSection />
+      <ProblemSection />
+      <SolutionValidationSection />
       <ServicesSection />
-      <ProcessSection variant="teaser" surface="paper" />
+      <ProcessSection variant="full" surface="paper" />
       <PortfolioSection />
-      <WhySpectrumSection variant="teaser" surface="paper" />
-      <ReviewsSection />
+      <ReviewsSection surface="paper" />
+      <FaqSection />
       <FinalCtaSection />
     </>
   );
