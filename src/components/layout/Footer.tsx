@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-paper border-t border-ink">
+    <footer className="bg-[#1d1446] text-paper">
       <div className="cmyk-rule" aria-hidden="true">
         <span className="bg-cmyk-cyan" />
         <span className="bg-cmyk-magenta" />

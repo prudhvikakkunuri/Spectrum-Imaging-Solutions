@@ -139,7 +139,6 @@ export function ProcessSection({
   );
 
   const ringSurface = surface === "pure" ? "ring-pure" : "ring-paper";
-  const cardSurface = surface === "pure" ? "bg-paper" : "bg-pure";
 
   return (
     <section
@@ -255,10 +254,13 @@ export function ProcessSection({
                 {/* Stage content card */}
                 <div
                   className={cn(
-                    "process-step-card relative flex flex-col justify-between lg:flex-1 rounded-xs border border-border p-5 sm:p-6 md:p-7 card-shadow min-w-0 lg:min-h-[210px]",
+                    "process-step-card relative flex flex-col justify-between lg:flex-1 rounded-2xl border-t-8 p-5 sm:p-6 md:p-7 plate min-w-0 lg:min-h-[210px]",
                     !isTeaser && "lg:min-h-[268px]",
-                    cardSurface
                   )}
+                  style={{
+                    borderColor: item.accent,
+                    backgroundColor: `color-mix(in srgb, ${item.accent} 14%, white)`,
+                  }}
                 >
                   <div className="space-y-3.5 sm:space-y-4">
                     <div className="flex items-center justify-between gap-2">

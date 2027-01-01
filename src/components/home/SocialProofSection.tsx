@@ -10,11 +10,11 @@ import { CmykCluster } from "@/components/ui/RegistrationMark";
 import { revealElementsOnScroll } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-const ACCENT_BAR = {
-  cyan: "bg-cmyk-cyan",
-  magenta: "bg-cmyk-magenta",
-  yellow: "bg-cmyk-yellow",
-  green: "bg-print-green",
+const TILE_INK = {
+  cyan: "field-cyan",
+  magenta: "field-magenta",
+  yellow: "field-yellow",
+  green: "field-indigo",
 } as const;
 
 export function SocialProofSection() {
@@ -41,11 +41,7 @@ export function SocialProofSection() {
           {TRUST_HIGHLIGHTS.map((item) => {
             const isExternal = item.href?.startsWith("http");
             const inner = (
-              <div className="proof-tile group relative flex h-full flex-col justify-between overflow-hidden rounded-xs border border-border bg-pure p-5 card-shadow transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/40">
-                <div
-                  aria-hidden="true"
-                  className={cn("absolute inset-x-0 top-0 h-1", ACCENT_BAR[item.accent])}
-                />
+              <div className={cn("proof-tile group halftone plate flex h-full flex-col justify-between overflow-hidden rounded-2xl p-5", TILE_INK[item.accent])}>
                 <div className="space-y-1.5 pt-1">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-display text-2xl sm:text-[1.65rem] font-extrabold tracking-tight text-ink tabular-nums">
@@ -53,7 +49,7 @@ export function SocialProofSection() {
                     </span>
                     {item.accent === "yellow" ? (
                       <Star
-                        className="h-4 w-4 fill-print-yellow text-print-yellow shrink-0"
+                        className="h-4 w-4 fill-current text-ink shrink-0"
                         aria-hidden="true"
                       />
                     ) : isExternal ? (

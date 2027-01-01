@@ -25,7 +25,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "space-y-3.5 sm:space-y-4",
+        "space-y-3.5 sm:space-y-4 text-ink",
         align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-4xl",
         className
       )}

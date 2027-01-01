@@ -29,7 +29,7 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       {/* Page Hero */}
-      <section className="bg-pure border-b border-border py-12 sm:py-16 md:py-24">
+      <section className="field-yellow halftone py-12 sm:py-16 md:py-24">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-5 md:px-10 lg:px-14 space-y-6 sm:space-y-8">
           <SectionHeading
             kicker={`About ${BUSINESS_INFO.name}`}

@@ -127,7 +127,7 @@ async function ServiceDetailContent({
       />
 
       {/* Breadcrumb & Service Hero */}
-      <section className="bg-pure border-b border-border py-12 sm:py-16 md:py-20">
+      <section className="field-yellow halftone py-12 sm:py-16 md:py-20">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-5 md:px-10 lg:px-14 space-y-6">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
             <Link href="/" className="hover:text-ink transition-colors">

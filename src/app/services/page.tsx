@@ -41,7 +41,7 @@ export default function ServicesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbJsonLd, faqJsonLd]) }}
       />
       {/* Page Hero */}
-      <section className="bg-pure border-b border-border py-12 sm:py-16 md:py-24">
+      <section className="field-yellow halftone py-12 sm:py-16 md:py-24">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-5 md:px-10 lg:px-14 space-y-6">
           <SectionHeading
             kicker="Complete Print Capabilities"
@@ -77,7 +77,7 @@ export default function ServicesPage() {
               id={group.id}
               className={cn(
                 "scroll-mt-20 sm:scroll-mt-24 py-12 sm:py-16 md:py-24",
-                isPaperBg ? "bg-paper" : "bg-pure"
+                ["field-tint-magenta", "field-tint-cyan", "bg-paper", "bg-pure"][groupIdx % 4]
               )}
             >
               <div className="mx-auto max-w-[1360px] px-4 sm:px-5 md:px-10 lg:px-14 space-y-10 sm:space-y-12">

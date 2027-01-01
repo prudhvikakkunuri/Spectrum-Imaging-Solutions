@@ -26,7 +26,7 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 w-full transition-colors duration-300",
+        "sticky top-0 z-40 w-full transition-colors duration-300 before:block before:h-1 before:bg-[linear-gradient(90deg,#00aeef_0_25%,#d6147a_0_50%,#ffc61a_0_75%,#171717_0)]",
         scrolled
           ? "bg-paper border-b border-border/90 shadow-xs"
           : "bg-pure border-b border-transparent"

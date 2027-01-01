@@ -33,7 +33,7 @@ export function ProblemSection() {
       id="print-challenges"
       ref={sectionRef}
       aria-labelledby="problem-heading"
-      className="relative bg-pure py-14 sm:py-20 md:py-28 lg:py-32 border-b border-border/70"
+      className="field-indigo halftone py-14 sm:py-20 md:py-28 lg:py-32 "
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-5 md:px-10 lg:px-14">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
@@ -47,8 +47,8 @@ export function ProblemSection() {
               description="Most print disappointments don't happen on the press—they happen in the handoff between design files, uncalibrated shops, and separate finishing vendors."
             />
 
-            <div className="rounded-xs border border-border bg-paper p-5 space-y-2.5">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-print-red">
+            <div className="on-light rounded-2xl bg-[#ffc61a] p-5 space-y-2.5">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink">
                 <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Common Cost of Fragmentation</span>
               </div>
@@ -66,11 +66,11 @@ export function ProblemSection() {
               return (
                 <article
                   key={problem.code}
-                  className="problem-card relative flex flex-col justify-between overflow-hidden rounded-xs border border-border bg-paper p-5 sm:p-6 md:p-7 card-shadow min-w-0"
+                  className="problem-card on-light plate relative flex flex-col justify-between overflow-hidden rounded-2xl bg-pure p-5 sm:p-6 md:p-7 min-w-0"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-pure text-ink">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#c30f6e] text-white">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <span className="inline-flex items-center gap-1.5 font-display text-xs font-extrabold tracking-[0.2em] text-ink-muted tabular-nums">

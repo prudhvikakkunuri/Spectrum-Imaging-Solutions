@@ -40,7 +40,7 @@ export function FaqSection() {
               description="Everything you need to know about preparing artwork, choosing offset vs. digital, proofing paper stocks at Spectrum House, and requesting a quote."
             />
 
-            <div className="rounded-xs border border-border bg-paper p-5 sm:p-6 space-y-4">
+            <div className="rounded-2xl bg-[#fff0bd] p-5 sm:p-6 space-y-4">
               <div className="space-y-1">
                 <p className="font-display text-sm font-bold text-ink">
                   Have a specific print spec or custom box size?
@@ -74,7 +74,7 @@ export function FaqSection() {
                 const isExternal = item.linkHref?.startsWith("http");
 
                 return (
-                  <div key={item.id} className="group">
+                  <div key={item.id} className={cn("group px-3 sm:px-5 transition-colors", isOpen && "bg-[#e2f6fd]")}>
                     <h3>
                       <button
                         id={buttonId}
@@ -103,7 +103,7 @@ export function FaqSection() {
                           className={cn(
                             "mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors",
                             isOpen
-                              ? "border-ink bg-ink text-pure"
+                              ? "border-[#c30f6e] bg-[#c30f6e] text-white"
                               : "border-border bg-paper text-ink group-hover:border-ink"
                           )}
                         >

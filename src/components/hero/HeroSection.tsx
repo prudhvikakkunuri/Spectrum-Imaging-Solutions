@@ -112,21 +112,21 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       aria-label="Hero — Spectrum Imaging Solutions"
-      className="relative overflow-hidden bg-pure border-b border-border/70"
+      className="field-yellow halftone overflow-hidden"
     >
       {/* Subtle CMYK editorial grid corner markers */}
       <div
         aria-hidden="true"
         className="hidden md:block pointer-events-none absolute inset-x-0 top-0 mx-auto max-w-[1360px] h-full px-5 md:px-10 lg:px-14"
       >
-        <div className="h-full border-x border-border/35" />
+        <div className="h-full border-x border-ink/10" />
       </div>
 
       <div className="relative mx-auto max-w-[1360px] px-4 sm:px-5 md:px-10 lg:px-14 pt-6 pb-12 sm:pt-10 sm:pb-14 md:pt-14 md:pb-20 lg:pt-16 lg:pb-24">
         <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-6">
           {/* Editorial Copy Column */}
           <div className="lg:col-span-5 z-10 space-y-5 sm:space-y-7 min-w-0">
-            <div className="hero-stagger inline-flex max-w-full items-center gap-2.5 sm:gap-3 rounded-2xl sm:rounded-full border border-border bg-paper px-3 sm:px-3.5 py-1.5">
+            <div className="hero-stagger inline-flex max-w-full items-center gap-2.5 sm:gap-3 rounded-2xl sm:rounded-full border-2 border-ink bg-pure px-3 sm:px-3.5 py-1.5">
               <CmykCluster />
               <span className="eyebrow-label text-[11px] sm:text-xs leading-snug">
                 {BUSINESS_INFO.location.displayShort} &middot; {BUSINESS_INFO.concept}
@@ -137,7 +137,7 @@ export function HeroSection() {
               <MisregisteredHeadline block>
                 {BUSINESS_INFO.hero.headlineLines[0]}
               </MisregisteredHeadline>
-              <MisregisteredHeadline block className="text-print-red">
+              <MisregisteredHeadline block className="text-[#c30f6e]">
                 {BUSINESS_INFO.hero.headlineLines[1]}
               </MisregisteredHeadline>
               <MisregisteredHeadline block>
@@ -171,7 +171,7 @@ export function HeroSection() {
                 className="inline-flex items-center gap-1.5 font-semibold text-ink transition-colors hover:text-print-red"
               >
                 <Star
-                  className="h-3.5 w-3.5 fill-print-yellow text-print-yellow shrink-0"
+                  className="h-3.5 w-3.5 fill-ink text-ink shrink-0"
                   aria-hidden="true"
                 />
                 <span className="tabular-nums">{GOOGLE_REVIEWS_SUMMARY.ratingValue} / 5.0</span>
@@ -189,7 +189,7 @@ export function HeroSection() {
               </a>
             </div>
 
-            <div className="hero-stagger pt-3 sm:pt-4 border-t border-border/80">
+            <div className="hero-stagger pt-3 sm:pt-4 border-t border-ink/25">
               <p className="font-sans text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] sm:tracking-[0.2em] uppercase text-ink-muted leading-relaxed">
                 {BUSINESS_INFO.hero.serviceDescriptor}
               </p>
@@ -200,7 +200,7 @@ export function HeroSection() {
           <div className="lg:col-span-7 relative">
             <div
               ref={stageRef}
-              className="relative aspect-[4/3] w-full max-w-[780px] mx-auto bg-pure"
+              className="relative aspect-[4/3] w-full max-w-[780px] mx-auto overflow-hidden rounded-3xl border-2 border-ink bg-pure shadow-[8px_8px_0_#00aeef,16px_16px_0_#d6147a]"
             >
               {/* Static WebP Fallback (Always rendered immediately for zero-CLS LCP & graceful fallback) */}
               <div
@@ -232,7 +232,7 @@ export function HeroSection() {
 
             {/* Subtle View Mode Toggle (only shown if WebGL is supported) */}
             {caps.webglSupported && !sceneFailed ? (
-              <div className="mt-2 flex items-center justify-center lg:justify-end">
+              <div className="mt-7 flex items-center justify-center lg:justify-end">
                 <button
                   type="button"
                   onClick={() => {
@@ -260,6 +260,22 @@ export function HeroSection() {
               </div>
             ) : null}
           </div>
+        </div>
+      </div>
+
+      {/* Decorative repeat of the service descriptor */}
+      <div aria-hidden="true" className="overflow-hidden bg-[#171717] py-3.5">
+        <div className="ticker">
+          {[0, 1].map((half) => (
+            <div key={half} className="flex shrink-0">
+              {[0, 1, 2].map((n) => (
+                <span key={n} className="flex items-center gap-6 pr-6 font-display text-sm font-bold uppercase tracking-[0.16em] whitespace-nowrap text-white">
+                  {BUSINESS_INFO.hero.serviceDescriptor}
+                  <CmykCluster />
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { revealElementsOnScroll } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-const REVIEW_ACCENTS = ["bg-cmyk-cyan", "bg-cmyk-magenta", "bg-cmyk-yellow"] as const;
+const REVIEW_ACCENTS = ["bg-cmyk-cyan", "bg-cmyk-magenta", "bg-print-green"] as const;
 
 interface ReviewsSectionProps {
   surface?: "paper" | "pure";
@@ -18,7 +18,7 @@ interface ReviewsSectionProps {
 
 export function ReviewsSection({ surface = "pure" }: ReviewsSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const cardSurface = surface === "paper" ? "bg-pure" : "bg-paper";
+  const cardSurface = "on-light bg-pure";
 
   useGSAP(
     () => {
@@ -35,8 +35,7 @@ export function ReviewsSection({ surface = "pure" }: ReviewsSectionProps) {
       ref={sectionRef}
       aria-labelledby="reviews-heading"
       className={cn(
-        "py-14 sm:py-20 md:py-28 lg:py-32 border-b border-border/70",
-        surface === "paper" ? "bg-paper" : "bg-pure"
+        "field-yellow halftone py-14 sm:py-20 md:py-28 lg:py-32"
       )}
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-5 md:px-10 lg:px-14 space-y-10 sm:space-y-12">
@@ -55,7 +54,7 @@ export function ReviewsSection({ surface = "pure" }: ReviewsSectionProps) {
                 cardSurface
               )}
             >
-              <div className="flex items-center gap-0.5 text-print-yellow shrink-0" aria-hidden="true">
+              <div className="flex items-center gap-0.5 text-ink shrink-0" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="h-4 w-4 fill-current" />
                 ))}
@@ -86,13 +85,12 @@ export function ReviewsSection({ surface = "pure" }: ReviewsSectionProps) {
             <article
               key={review.id}
               className={cn(
-                "review-card relative flex flex-col justify-between overflow-hidden rounded-xs border border-border card-shadow min-w-0",
-                cardSurface
+                "review-card on-light plate relative flex flex-col justify-between overflow-hidden rounded-2xl bg-pure min-w-0"
               )}
             >
               <div
                 aria-hidden="true"
-                className={cn("h-1 w-full", REVIEW_ACCENTS[idx % REVIEW_ACCENTS.length])}
+                className={cn("h-2.5 w-full", REVIEW_ACCENTS[idx % REVIEW_ACCENTS.length])}
               />
 
               <div className="flex flex-1 flex-col justify-between p-5 sm:p-7 md:p-8">

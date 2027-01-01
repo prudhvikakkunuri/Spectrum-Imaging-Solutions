@@ -12,15 +12,13 @@ import { revealElementsOnScroll } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const ACCENT_MAP = {
-  red: { bar: "bg-print-red", badge: "text-[#c42b1e]", borderHover: "hover:border-print-red/50" },
-  cyan: { bar: "bg-print-cyan", badge: "text-[#006d9e]", borderHover: "hover:border-print-cyan/50" },
-  yellow: {
-    bar: "bg-print-yellow",
+  red: { tint: "bg-[#ffe4de]", bar: "bg-print-red", badge: "text-[#c42b1e]", borderHover: "hover:border-print-red/50" },
+  cyan: { tint: "bg-[#d9f3fd]", bar: "bg-print-cyan", badge: "text-[#006d9e]", borderHover: "hover:border-print-cyan/50" },
+  yellow: { tint: "bg-[#fff0bd]", bar: "bg-print-yellow",
     badge: "text-ink",
     borderHover: "hover:border-print-yellow/70",
   },
-  green: {
-    bar: "bg-print-green",
+  green: { tint: "bg-[#d8f5e9]", bar: "bg-print-green",
     badge: "text-[#136d4e]",
     borderHover: "hover:border-print-green/50",
   },
@@ -67,11 +65,12 @@ export function ServicesSection() {
               <article
                 key={group.id}
                 className={cn(
-                  "service-group-card group relative flex flex-col justify-between overflow-hidden rounded-xs border border-border bg-paper transition-all duration-300 hover:-translate-y-1 card-shadow min-w-0",
+                  "service-group-card group relative flex flex-col justify-between overflow-hidden rounded-3xl plate min-w-0",
+                  accent.tint,
                   accent.borderHover
                 )}
               >
-                <div className={cn("h-1 w-full", accent.bar)} aria-hidden="true" />
+                <div className={cn("h-3 w-full", accent.bar)} aria-hidden="true" />
 
                 <div className="p-5 sm:p-6 md:p-8 flex-1 flex flex-col gap-5 sm:gap-6 min-w-0">
                   <div className="space-y-3 sm:space-y-4 min-w-0 md:min-h-[148px]">

@@ -2,25 +2,25 @@
 
 :root {
   /* Paper & Ink Surfaces */
-  --bg-paper: #f4f2ed;
+  --bg-paper: #fbf8f1;
   --bg-pure: #ffffff;
-  --surface-muted: #eae7e0;
-  --surface-border: #dcd8ce;
+  --surface-muted: #f1ecdf;
+  --surface-border: #e3dccb;
 
   --ink-primary: #171717;
   --ink-secondary: #3d3c38;
   --ink-muted: #6e6c66;
 
   /* CMYK Process Accents (used sparingly as registration rules, underlines & marks) */
-  --cmyk-cyan: #009fe3;
-  --cmyk-magenta: #d92b7f;
-  --cmyk-yellow: #f4b942;
+  --cmyk-cyan: #00aeef;
+  --cmyk-magenta: #d6147a;
+  --cmyk-yellow: #ffc61a;
   --cmyk-key: #171717;
 
   /* Brand & Category Semantic Accents */
   --accent-red: #e34234;
-  --accent-cyan: #009fe3;
-  --accent-yellow: #f4b942;
+  --accent-cyan: #00aeef;
+  --accent-yellow: #ffc61a;
   --accent-green: #26a77b;
 
   /* Subtle tactile paper-grain SVG pattern (zero extra network requests) */
@@ -123,6 +123,49 @@ main > div.bg-paper,
   grid-template-columns: repeat(4, 1fr);
   height: 3px;
 }
+
+/* Solid ink fields. Each one re-points the text tokens so content stays readable. */
+.field-yellow, .field-cyan, .field-magenta, .field-indigo, .field-tint-cyan, .field-tint-magenta {
+  position: relative;
+  isolation: isolate;
+}
+.field-yellow { background-color: #ffc61a; --ink-muted: #4a3a05; --ink-secondary: #2b2306; }
+.field-cyan { background-color: #6fd3f7; --ink-muted: #0c3a4d; --ink-secondary: #082b3a; }
+.field-magenta { background-color: #c30f6e; color: #fff; }
+.field-indigo { background-color: #1d1446; color: #fff; }
+.field-magenta, .field-indigo { --ink-primary: #ffffff; --ink-secondary: #f1ecff; --ink-muted: #d9d1f3; }
+.field-tint-cyan { background-color: #e2f6fd; }
+.field-tint-magenta { background-color: #fdeaf3; }
+
+/* White surfaces sitting on a dark field go back to dark text */
+.on-light { --ink-primary: #171717; --ink-secondary: #3d3c38; --ink-muted: #6e6c66; color: var(--ink-primary); }
+
+/* Halftone screen, fading out from one corner */
+.halftone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(currentColor 1.6px, transparent 2px);
+  background-size: 14px 14px;
+  opacity: 0.22;
+  -webkit-mask-image: linear-gradient(225deg, #000, transparent 55%);
+  mask-image: linear-gradient(225deg, #000, transparent 55%);
+}
+
+/* Hover throws the colour plates out of register */
+.plate {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.plate:hover, .plate:focus-within {
+  transform: translate(-3px, -3px);
+  box-shadow: 5px 5px 0 var(--cmyk-cyan), 10px 10px 0 var(--cmyk-magenta);
+}
+
+/* Service ticker under the hero */
+.ticker { display: flex; width: max-content; animation: ticker 40s linear infinite; }
+@keyframes ticker { to { transform: translateX(-50%); } }
 
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -30,7 +30,7 @@ export function PortfolioCard({
       transition={{ duration: shouldReduceMotion ? 0 : 0.26, ease: "easeOut" }}
       className={cn("h-full", className)}
     >
-      <div className="group relative flex h-full flex-col overflow-hidden rounded-xs border border-border bg-pure card-shadow transition-shadow hover:shadow-xl focus-within:shadow-xl">
+      <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-pure plate">
         <button
           type="button"
           onClick={() => onSelect(item)}

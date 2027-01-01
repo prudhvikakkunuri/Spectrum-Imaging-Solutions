@@ -55,7 +55,7 @@ export function SolutionValidationSection() {
       id="solution-validation"
       ref={sectionRef}
       aria-labelledby="solution-heading"
-      className="relative bg-paper py-14 sm:py-20 md:py-28 lg:py-32 border-b border-border/70"
+      className="field-tint-cyan py-14 sm:py-20 md:py-28 lg:py-32 border-b border-border/70"
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-5 md:px-10 lg:px-14 space-y-12 sm:space-y-16">
         {/* Top Row: Unified Positioning + Studio Photograph */}
@@ -95,7 +95,7 @@ export function SolutionValidationSection() {
           </div>
 
           <div className="lg:col-span-6 solution-reveal min-w-0">
-            <div className="relative p-3 md:p-4 bg-pure border border-border/90 card-shadow">
+            <div className="relative p-3 md:p-4 bg-pure rotate-1 shadow-[-10px_10px_0_#00aeef]">
               <span
                 aria-hidden="true"
                 className="absolute top-0 left-0 h-3 w-3 border-t-2 border-l-2 border-ink"
@@ -159,9 +159,9 @@ export function SolutionValidationSection() {
               return (
                 <article
                   key={row.code}
-                  className="solution-reveal relative flex flex-col justify-between overflow-hidden rounded-xs border border-border bg-pure card-shadow min-w-0"
+                  className="solution-reveal plate relative flex flex-col justify-between overflow-hidden rounded-2xl bg-pure min-w-0"
                 >
-                  <div aria-hidden="true" className={cn("h-1 w-full", style.bar)} />
+                  <div aria-hidden="true" className={cn("h-2.5 w-full", style.bar)} />
 
                   <div className="flex flex-1 flex-col justify-between p-5 sm:p-6 md:p-7 gap-5">
                     <div className="space-y-3">

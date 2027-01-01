@@ -9,14 +9,14 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "rounded-full bg-ink text-pure hover:bg-print-red shadow-sm hover:-translate-y-0.5 active:translate-y-0",
+          "rounded-full bg-[#c30f6e] text-white shadow-[4px_4px_0_#171717] hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#171717] active:translate-y-0.5 active:shadow-[1px_1px_0_#171717]",
         secondary:
           "rounded-full border border-ink/25 bg-pure text-ink hover:border-ink hover:bg-muted/70",
         outline:
           "rounded-full border border-ink bg-transparent text-ink hover:bg-ink hover:text-pure",
         ghost: "rounded-full text-ink hover:bg-muted",
         accent:
-          "rounded-full bg-print-red text-pure hover:bg-ink shadow-sm hover:-translate-y-0.5",
+          "rounded-full bg-[#ffc61a] text-[#171717] shadow-[4px_4px_0_#00aeef] hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#00aeef]",
       },
       size: {
         default: "min-h-11 px-5 sm:px-6 py-2.5",

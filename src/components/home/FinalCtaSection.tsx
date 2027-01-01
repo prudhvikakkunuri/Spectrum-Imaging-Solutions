@@ -11,7 +11,7 @@ export function FinalCtaSection() {
     <section
       id="get-started"
       aria-labelledby="final-cta-heading"
-      className="relative overflow-hidden bg-ink text-paper py-16 sm:py-24 md:py-28 lg:py-32"
+      className="field-magenta halftone overflow-hidden py-16 sm:py-24 md:py-28 lg:py-32"
     >
       {/* Top CMYK calibration rule */}
       <div
@@ -33,10 +33,10 @@ export function FinalCtaSection() {
 
           <h2
             id="final-cta-heading"
-            className="mx-auto max-w-4xl font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-[-0.035em] leading-[1.0] sm:leading-[0.98] text-pure"
+            className="mx-auto max-w-4xl font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-[-0.035em] leading-[1.0] sm:leading-[0.98] text-white"
           >
             HAVE SOMETHING IN MIND?{" "}
-            <span className="text-print-yellow">LET&apos;S PRINT IT.</span>
+            <span className="text-[#ffc61a]">LET&apos;S PRINT IT.</span>
           </h2>
 
           <p className="mx-auto max-w-2xl text-sm sm:text-base md:text-lg leading-relaxed text-paper/80">

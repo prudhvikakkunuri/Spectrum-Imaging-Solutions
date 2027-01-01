@@ -11,7 +11,7 @@ export function PortfolioSection() {
   return (
     <section
       aria-labelledby="selected-work-heading"
-      className="bg-pure py-14 sm:py-20 md:py-28 lg:py-32 border-b border-border/70"
+      className="field-tint-magenta py-14 sm:py-20 md:py-28 lg:py-32 border-b border-border/70"
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-5 md:px-10 lg:px-14 space-y-10 sm:space-y-12">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
